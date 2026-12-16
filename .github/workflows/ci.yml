@@ -26,3 +26,9 @@ jobs:
         with:
           platforms: linux/amd64,linux/arm64
           push: false
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./e2e/run.sh

@@ -61,6 +61,13 @@ func compile(pattern string) (*regexp.Regexp, error) {
 	return re, nil
 }
 
+// Complete reports whether the log holds both of the rule's markers.
+func (r *LogRule) Complete(lines []string) bool {
+	_, okStart := find(r.start, lines)
+	_, okEnd := find(r.end, lines)
+	return okStart && okEnd
+}
+
 // Applies reports whether the rule reads this step's log.
 func (r *LogRule) Applies(step string) bool {
 	if len(r.Steps) == 0 {

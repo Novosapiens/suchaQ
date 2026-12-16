@@ -42,7 +42,22 @@ func fakeWoodpecker(t *testing.T, p *woodpecker.Pipeline, logs map[int64][]woodp
 		send(w, woodpecker.Repo{ID: 9, Owner: "acme", Name: "app", FullName: "acme/app", ForgeURL: "https://forge.example/acme/app"})
 	}))
 	mux.HandleFunc("GET /api/repos/9/pipelines/42", auth(func(w http.ResponseWriter, r *http.Request) { send(w, p) }))
+	reads := map[string]int{}
+	var mu sync.Mutex
 	mux.HandleFunc("GET /api/repos/9/logs/42/{step}", auth(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		reads[r.PathValue("step")]++
+		n := reads[r.PathValue("step")]
+		mu.Unlock()
+		// A step's last lines reach Woodpecker a little after the step ends.
+		if n > 1 {
+			for id, l := range lateLogs {
+				if r.PathValue("step") == itoa(id) {
+					send(w, l)
+					return
+				}
+			}
+		}
 		for id, l := range logs {
 			if r.PathValue("step") == itoa(id) {
 				send(w, l)
@@ -61,6 +76,11 @@ func fakeWoodpecker(t *testing.T, p *woodpecker.Pipeline, logs map[int64][]woodp
 	t.Cleanup(s.Close)
 	return s
 }
+
+// lateLogs, when set, replaces a step's log from its second read on.
+var lateLogs map[int64][]woodpecker.LogEntry
+
+func init() { logWait = 50 * time.Millisecond }
 
 func itoa(i int64) string { b, _ := json.Marshal(i); return string(b) }
 
@@ -476,5 +496,29 @@ func TestTraceLink(t *testing.T) {
 	key := ids.Key{Repo: "acme/app", Number: 42, Created: 1765000000}
 	if !strings.Contains(out.String(), "https://signoz.example/trace/"+key.Trace().String()) {
 		t.Errorf("output %q has no trace link", out.String())
+	}
+}
+
+// A log whose end marker reaches Woodpecker late is read again.
+func TestLogSpanWaitsForLateLines(t *testing.T) {
+	start := woodpecker.LogEntry{Line: 0, Data: []byte("asked the engine at 2025-12-06T05:46:50Z")}
+	end := woodpecker.LogEntry{Line: 1, Data: []byte("container started at 2025-12-06T05:46:58Z")}
+	lateLogs = map[int64][]woodpecker.LogEntry{22: {start, end}}
+	defer func() { lateLogs = nil }()
+	cfg := config("", "")
+	cfg.LogSpans = `[{"name":"engine wait","start":"asked the engine at (?P<t>\\S+)","end":"container started at (?P<t>\\S+)","steps":["unit"]}]`
+	var c collector
+	wp := fakeWoodpecker(t, pipeline(), map[int64][]woodpecker.LogEntry{22: {start}})
+	col := c.server(t)
+	cfg.Server, cfg.Endpoint = wp.URL, col.URL
+	if err := run(context.Background(), cfg, env(), http.DefaultClient, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	s, ok := byName(t, c.spans(t))["test/engine wait"]
+	if !ok {
+		t.Fatal("no engine wait span")
+	}
+	if s.Status.Code == tracepb.Status_STATUS_CODE_ERROR {
+		t.Errorf("the span has status error (%s): the log was not read again", s.Status.Message)
 	}
 }

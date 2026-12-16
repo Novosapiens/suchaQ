@@ -1,0 +1,8 @@
+#!/bin/sh
+# The e2e "unit" step: prints the TRACEPARENT a tool would hang its spans
+# under, and two marker lines for suchak's log_spans.
+set -e
+echo "TRACEPARENT=$(suchak traceparent)"
+echo "asked the engine at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+sleep 2
+echo "container started at $(date -u +%Y-%m-%dT%H:%M:%SZ)"

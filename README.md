@@ -170,17 +170,35 @@ settings:
       steps: [build, test]   # optional: only read these steps' logs
 ```
 
-If a log has only one of the two markers, the span runs to the step's end (or from its start), has status error, and says which marker was missing.
+Woodpecker's agents send log lines a little after they are written, so if a log is missing a marker, suchak waits 2 seconds once and reads it again.
+If a log still has only one of the two markers, the span runs to the step's end (or from its start), has status error, and says which marker was missing.
 If a log has neither marker, there is no span.
 This reads every matching step's log, so use `steps:` on pipelines with large logs.
 
-## Building
+## Building and testing
 
 ```sh
 go test ./...
 go build -o suchak .
 docker buildx build --platform linux/amd64,linux/arm64 -t suchak .
 ```
+
+`go test` runs suchak against a fake Woodpecker API and an in-memory collector.
+
+`e2e/run.sh` runs suchak in a real CI system, entirely in Docker; the host needs only Docker with Compose.
+It starts Forgejo (as the git forge), a Woodpecker server, one agent on the docker backend and one on the local backend, and Jaeger (as the collector).
+It logs in through Forgejo's OAuth the way a browser would, and pushes the same pipeline to one repo on each backend.
+The pipeline has a failing workflow, a skipped step, a step that prints its `TRACEPARENT` and log markers, and suchak as the last workflow.
+Then it checks the traces Jaeger received against what Woodpecker reports:
+
+- the spans, their parents, and their ids;
+- the results and the attributes;
+- the `TRACEPARENT` the step printed;
+- that the image and the binary send traces of the same shape;
+- that a collector that can't be reached doesn't fail the pipeline.
+
+It takes about two minutes.
+With `KEEP=1 e2e/run.sh`, the stack stays up, so you can look at the traces at <http://localhost:16686>.
 
 A `v*` tag publishes the binaries to GitHub Releases and the image to `ghcr.io/novosapiens/suchak`.
 

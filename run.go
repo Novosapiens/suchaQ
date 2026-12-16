@@ -101,7 +101,21 @@ type prepared struct {
 	client   *woodpecker.Client
 	rules    []tracebuild.LogRule
 	timeout  time.Duration
+	logWait  time.Duration
 }
+
+// allMarkers reports whether the log holds both markers of every rule.
+func allMarkers(rules []*tracebuild.LogRule, lines []string) bool {
+	for _, r := range rules {
+		if !r.Complete(lines) {
+			return false
+		}
+	}
+	return true
+}
+
+// logWait is how long suchak waits for a log's last lines to arrive.
+var logWait = 2 * time.Second
 
 // prepare checks every setting before anything is read or sent.
 func prepare(cfg Config, env Env, hc *http.Client) (*prepared, error) {
@@ -139,6 +153,7 @@ func prepare(cfg Config, env Env, hc *http.Client) (*prepared, error) {
 		client:   &woodpecker.Client{Server: cfg.Server, Token: cfg.Token, HTTP: hc},
 		rules:    rules,
 		timeout:  time.Duration(cfg.SendSeconds) * time.Second,
+		logWait:  logWait,
 	}, nil
 }
 
@@ -189,23 +204,39 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 
 	spans := built.Spans
 	if len(p.rules) > 0 {
+		// Woodpecker's agents send log lines in batches, up to a second after
+		// they are written, so a step that has just ended may not have its last
+		// lines stored yet. When a log lacks a marker, suchak waits once and
+		// reads it again.
+		waited := false
+		readLines := func(s tracebuild.StepSpan) ([]string, error) {
+			entries, err := p.client.StepLogs(ctx, repo.ID, pipeline.Number, s.Step.ID)
+			return tracebuild.LogLines(entries), err
+		}
 		for _, s := range built.Steps {
-			var lines []string
-			read := false
+			var rules []*tracebuild.LogRule
 			for i := range p.rules {
-				r := &p.rules[i]
-				if !r.Applies(s.Step.Name) {
-					continue
+				if p.rules[i].Applies(s.Step.Name) {
+					rules = append(rules, &p.rules[i])
 				}
-				if !read {
-					read = true
-					entries, err := p.client.StepLogs(ctx, repo.ID, pipeline.Number, s.Step.ID)
-					if err != nil {
-						fmt.Fprintf(out, "suchak: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
-						break
-					}
-					lines = tracebuild.LogLines(entries)
+			}
+			if len(rules) == 0 {
+				continue
+			}
+			lines, err := readLines(s)
+			if err == nil && !waited && !allMarkers(rules, lines) {
+				waited = true
+				select {
+				case <-time.After(p.logWait):
+				case <-ctx.Done():
 				}
+				lines, err = readLines(s)
+			}
+			if err != nil {
+				fmt.Fprintf(out, "suchak: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
+				continue
+			}
+			for _, r := range rules {
 				if span, ok := tracebuild.LogSpan(built.Key, s, r, lines, built.Common); ok {
 					spans = append(spans, span)
 				}

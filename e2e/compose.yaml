@@ -1,0 +1,111 @@
+# A whole CI system in Docker: Forgejo (the git forge Woodpecker logs in
+# through), a Woodpecker server, a docker-backend agent, a local-backend
+# agent, Jaeger (the OTLP collector), and the driver that runs the test.
+# Start it with e2e/run.sh.
+name: suchak-e2e
+
+networks:
+  default:
+    name: suchak-e2e
+
+volumes:
+  forgejo:
+  shared:
+
+x-agent: &agent
+  restart: on-failure
+  depends_on: [woodpecker]
+
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:13
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__server__ROOT_URL: http://forgejo:3000/
+      FORGEJO__server__DOMAIN: forgejo
+      FORGEJO__server__SSH_DISABLE: "true"
+      FORGEJO__database__DB_TYPE: sqlite3
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__webhook__ALLOWED_HOST_LIST: "*"
+      FORGEJO__repository__DEFAULT_BRANCH: main
+    volumes: [forgejo:/data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/healthz"]
+      interval: 2s
+      retries: 60
+
+  forgejo-init:
+    image: codeberg.org/forgejo/forgejo:13
+    depends_on:
+      forgejo: {condition: service_healthy}
+    user: "1000:1000"
+    volumes: [forgejo:/data]
+    environment:
+      GITEA_WORK_DIR: /data/gitea
+    entrypoint:
+      - forgejo
+      - --config=/data/gitea/conf/app.ini
+      - --work-path=/data/gitea
+      - admin
+      - user
+      - create
+      - --admin
+      - --username=e2e
+      - --password=e2e-password-123
+      - --email=e2e@example.test
+      - --must-change-password=false
+
+  woodpecker:
+    image: woodpeckerci/woodpecker-server:v3.21.0-alpine
+    depends_on: [forgejo]
+    # The OAuth app only exists once the driver has made it in Forgejo.
+    entrypoint: ["sh", "-c", "until [ -s /shared/secret ]; do sleep 1; done; exec /bin/woodpecker-server"]
+    environment:
+      WOODPECKER_HOST: http://woodpecker:8000
+      WOODPECKER_FORGEJO: "true"
+      WOODPECKER_FORGEJO_URL: http://forgejo:3000
+      WOODPECKER_FORGEJO_CLIENT_FILE: /shared/client
+      WOODPECKER_FORGEJO_SECRET_FILE: /shared/secret
+      WOODPECKER_AGENT_SECRET: e2e-agent-secret
+      WOODPECKER_ADMIN: e2e
+      WOODPECKER_OPEN: "true"
+    volumes: [shared:/shared]
+
+  agent-docker:
+    <<: *agent
+    image: woodpeckerci/woodpecker-agent:v3.21.0-alpine
+    environment:
+      WOODPECKER_SERVER: woodpecker:9000
+      WOODPECKER_AGENT_SECRET: e2e-agent-secret
+      WOODPECKER_HOSTNAME: agent-docker
+      WOODPECKER_BACKEND: docker
+      # Step containers run on the host's Docker and join this network to
+      # reach Forgejo, Woodpecker and Jaeger.
+      WOODPECKER_BACKEND_DOCKER_NETWORK: suchak-e2e
+    volumes: [/var/run/docker.sock:/var/run/docker.sock]
+
+  agent-local:
+    <<: *agent
+    image: suchak-e2e-agent-local
+    build: {context: .., dockerfile: e2e/Dockerfile, target: agent-local}
+    environment:
+      WOODPECKER_SERVER: woodpecker:9000
+      WOODPECKER_AGENT_SECRET: e2e-agent-secret
+      WOODPECKER_HOSTNAME: agent-local
+      WOODPECKER_BACKEND: local
+
+  jaeger:
+    image: jaegertracing/jaeger:2.10.0
+    ports: ["127.0.0.1:${JAEGER_PORT:-16686}:16686"]
+
+  driver:
+    image: suchak-e2e-driver
+    build: {context: .., dockerfile: e2e/Dockerfile, target: driver}
+    depends_on:
+      forgejo-init: {condition: service_completed_successfully}
+      jaeger: {condition: service_started}
+      agent-docker: {condition: service_started}
+      agent-local: {condition: service_started}
+    volumes: [shared:/shared]
