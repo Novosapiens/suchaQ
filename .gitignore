@@ -1,0 +1,4 @@
+/dist/
+/suchak
+# The internal design notes stay local.
+/docs/design.md
