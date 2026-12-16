@@ -15,6 +15,7 @@ func TestScheme(t *testing.T) {
 		{"workflow", k.Workflow("test").String(), "936e59abfcb24d17"},
 		{"queued", k.Queued("test").String(), "30f346406116f2da"},
 		{"step", k.Step("test", "unit").String(), "f4538859eebeccde"},
+		{"service", k.Service("test", "postgres").String(), "7f517dad0c7d6c5d"},
 	}
 	for _, c := range cases {
 		if c.got != c.want {

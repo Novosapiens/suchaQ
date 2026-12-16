@@ -1,0 +1,6430 @@
+{
+ "server": "https://ci.codeberg.org",
+ "recorded": "2026-12-16",
+ "repo": {
+  "id": 11239,
+  "owner": "Codeberg",
+  "name": "pages-server",
+  "full_name": "Codeberg/pages-server",
+  "forge_url": "https://codeberg.org/Codeberg/pages-server"
+ },
+ "pipelines": [
+  {
+   "id": 1016456,
+   "number": 1124,
+   "event": "pull_request_closed",
+   "status": "error",
+   "created": 1794699820,
+   "started": 1794699820,
+   "finished": 1794699820,
+   "commit": "11bb6ca3c784ba78d776f283729133e35615f8ab",
+   "branch": "pages",
+   "ref": "refs/pull/558/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/558",
+   "workflows": null
+  },
+  {
+   "id": 1016454,
+   "number": 1123,
+   "event": "pull_request_closed",
+   "status": "error",
+   "created": 1794699772,
+   "started": 1794699772,
+   "finished": 1794699772,
+   "commit": "a2c955ffb3a17ede26605330152921db90222981",
+   "branch": "pages",
+   "ref": "refs/pull/557/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/557",
+   "workflows": null
+  },
+  {
+   "id": 872373,
+   "number": 1122,
+   "event": "push",
+   "status": "failure",
+   "created": 1788198800,
+   "started": 1788198800,
+   "finished": 1788198959,
+   "commit": "e4c0f1faa0210fa0f8e53aff71a31f64720a5caa",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/e4c0f1faa0210fa0f8e53aff71a31f64720a5caa",
+   "workflows": [
+    {
+     "id": 948174,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "",
+     "started": 1788198800,
+     "finished": 1788198959,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2689369,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1788198801,
+       "finished": 1788198802,
+       "type": "clone"
+      },
+      {
+       "id": 2689370,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1788198802,
+       "finished": 1788198829,
+       "type": "commands"
+      },
+      {
+       "id": 2689371,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1788198829,
+       "finished": 1788198958,
+       "type": "commands"
+      },
+      {
+       "id": 2689372,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1788198829,
+       "finished": 1788198838,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 861977,
+   "number": 1121,
+   "event": "pull_request_closed",
+   "status": "error",
+   "created": 1787733712,
+   "started": 1787733712,
+   "finished": 1787733712,
+   "commit": "3e5a7e19524a41fa0b697da46893ce741b056c3b",
+   "branch": "main",
+   "ref": "refs/pull/379/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/379",
+   "workflows": null
+  },
+  {
+   "id": 765635,
+   "number": 1120,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1783218510,
+   "started": 1783218511,
+   "finished": 1783218732,
+   "commit": "fcf12d377a90ff8405fa95f8fca5730c772f1e7e",
+   "branch": "main",
+   "ref": "refs/pull/552/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/552",
+   "workflows": [
+    {
+     "id": 867993,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1783218511,
+     "finished": 1783218732,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2449433,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218511,
+       "finished": 1783218513,
+       "type": "clone"
+      },
+      {
+       "id": 2449434,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218513,
+       "finished": 1783218540,
+       "type": "commands"
+      },
+      {
+       "id": 2449435,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218541,
+       "finished": 1783218630,
+       "type": "commands"
+      },
+      {
+       "id": 2449436,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218630,
+       "finished": 1783218730,
+       "type": "commands"
+      },
+      {
+       "id": 2449437,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1783218630,
+       "finished": 1783218731,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 867994,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KWR1P6FG5X4K6E8T0VYA9MGD: exit code 1",
+     "started": 1783218511,
+     "finished": 1783218576,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2449438,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218511,
+       "finished": 1783218513,
+       "type": "clone"
+      },
+      {
+       "id": 2449439,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1783218513,
+       "finished": 1783218575,
+       "type": "commands"
+      },
+      {
+       "id": 2449440,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218513,
+       "finished": 1783218520,
+       "type": "plugin"
+      },
+      {
+       "id": 2449441,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1783218513,
+       "finished": 1783218518,
+       "type": "commands"
+      },
+      {
+       "id": 2449442,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1783218513,
+       "finished": 1783218516,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 650515,
+   "number": 1119,
+   "event": "push",
+   "status": "failure",
+   "created": 1776764195,
+   "started": 1776764196,
+   "finished": 1776764286,
+   "commit": "fee07385f8135599c1261b78784b2d99e5157648",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/fee07385f8135599c1261b78784b2d99e5157648",
+   "workflows": [
+    {
+     "id": 767037,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KPQPC51TZ64RP1VJFKQTJCG8: exit code 1",
+     "started": 1776764196,
+     "finished": 1776764286,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2153114,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776764197,
+       "finished": 1776764198,
+       "type": "clone"
+      },
+      {
+       "id": 2153115,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776764198,
+       "finished": 1776764221,
+       "type": "commands"
+      },
+      {
+       "id": 2153116,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776764221,
+       "finished": 1776764285,
+       "type": "commands"
+      },
+      {
+       "id": 2153117,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1776764221,
+       "finished": 1776764230,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 650509,
+   "number": 1118,
+   "event": "push",
+   "status": "failure",
+   "created": 1776763606,
+   "started": 1776763607,
+   "finished": 1776763611,
+   "commit": "8166f7d834c2b9a03341fc82749ddafcc6fd5fb8",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/8166f7d834c2b9a03341fc82749ddafcc6fd5fb8",
+   "workflows": [
+    {
+     "id": 767031,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KPQNT5W9N6B0EWTZTPHST595: exit code 1",
+     "started": 1776763607,
+     "finished": 1776763611,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2153092,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776763608,
+       "finished": 1776763609,
+       "type": "clone"
+      },
+      {
+       "id": 2153093,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1776763610,
+       "finished": 1776763610,
+       "type": "commands"
+      },
+      {
+       "id": 2153094,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2153095,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 650506,
+   "number": 1116,
+   "event": "push",
+   "status": "failure",
+   "created": 1776763310,
+   "started": 1776763311,
+   "finished": 1776763403,
+   "commit": "28cde84643972ecdacd43a1a4c95bf52d017101f",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/28cde84643972ecdacd43a1a4c95bf52d017101f",
+   "workflows": [
+    {
+     "id": 767029,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KPQNH4JQWC9G7XJ8CYX6MDCQ: exit code 1",
+     "started": 1776763311,
+     "finished": 1776763403,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2153086,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776763312,
+       "finished": 1776763313,
+       "type": "clone"
+      },
+      {
+       "id": 2153087,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776763313,
+       "finished": 1776763336,
+       "type": "commands"
+      },
+      {
+       "id": 2153088,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1776763336,
+       "finished": 1776763402,
+       "type": "commands"
+      },
+      {
+       "id": 2153089,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1776763336,
+       "finished": 1776763346,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 635540,
+   "number": 1115,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1775779937,
+   "started": 1775779941,
+   "finished": 1775780008,
+   "commit": "997f55abc95d0519bf968509a2a55c7760170d2f",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 752499,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KNTBPZK24JERHWSDETJT974F: exit code 1",
+     "started": 1775779941,
+     "finished": 1775779945,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2111210,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775779942,
+       "finished": 1775779943,
+       "type": "clone"
+      },
+      {
+       "id": 2111211,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1775779943,
+       "finished": 1775779944,
+       "type": "commands"
+      },
+      {
+       "id": 2111212,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2111213,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2111214,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 752500,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KNTBPZKJ7BMGNR3GWEY7B8F5: exit code 3",
+     "started": 1775779941,
+     "finished": 1775780008,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2111215,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775779942,
+       "finished": 1775779944,
+       "type": "clone"
+      },
+      {
+       "id": 2111216,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 3,
+       "started": 1775779944,
+       "finished": 1775780008,
+       "type": "commands"
+      },
+      {
+       "id": 2111217,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775779944,
+       "finished": 1775779945,
+       "type": "plugin"
+      },
+      {
+       "id": 2111218,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775779944,
+       "finished": 1775779946,
+       "type": "commands"
+      },
+      {
+       "id": 2111219,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775779944,
+       "finished": 1775779947,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 626575,
+   "number": 1114,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1775175527,
+   "started": 1775175534,
+   "finished": 1775175560,
+   "commit": "dc8c694e5b2b3afd90bba1e7d5a96cc40f6fb509",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 743090,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KN8B9WWWFZNC0DK7ZP1E943B: exit code 1",
+     "started": 1775175534,
+     "finished": 1775175541,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2085917,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775175537,
+       "finished": 1775175539,
+       "type": "clone"
+      },
+      {
+       "id": 2085918,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1775175539,
+       "finished": 1775175540,
+       "type": "commands"
+      },
+      {
+       "id": 2085919,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2085920,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2085921,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 743091,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KN8B9WX28Q9PDCTCPT93SD2J: exit code 3",
+     "started": 1775175534,
+     "finished": 1775175560,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2085922,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775175538,
+       "finished": 1775175540,
+       "type": "clone"
+      },
+      {
+       "id": 2085923,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 3,
+       "started": 1775175540,
+       "finished": 1775175559,
+       "type": "commands"
+      },
+      {
+       "id": 2085924,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775175540,
+       "finished": 1775175541,
+       "type": "plugin"
+      },
+      {
+       "id": 2085925,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775175540,
+       "finished": 1775175542,
+       "type": "commands"
+      },
+      {
+       "id": 2085926,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775175540,
+       "finished": 1775175543,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 623760,
+   "number": 1113,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1775002569,
+   "started": 1775002570,
+   "finished": 1775002632,
+   "commit": "ce4b1a5561e9ac6b70469f6f8a4aa54a253ee6a4",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 740276,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KN36BK3ZX07NRH3YQ8HRTFR6: exit code 1",
+     "started": 1775002570,
+     "finished": 1775002575,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2077758,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775002571,
+       "finished": 1775002573,
+       "type": "clone"
+      },
+      {
+       "id": 2077759,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1775002573,
+       "finished": 1775002574,
+       "type": "commands"
+      },
+      {
+       "id": 2077760,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2077761,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2077762,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 740277,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KN36BK444P2JJN587KAAGJDH: exit code 3",
+     "started": 1775002570,
+     "finished": 1775002632,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2077763,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775002571,
+       "finished": 1775002572,
+       "type": "clone"
+      },
+      {
+       "id": 2077764,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 3,
+       "started": 1775002572,
+       "finished": 1775002631,
+       "type": "commands"
+      },
+      {
+       "id": 2077765,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775002572,
+       "finished": 1775002574,
+       "type": "plugin"
+      },
+      {
+       "id": 2077766,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775002572,
+       "finished": 1775002575,
+       "type": "commands"
+      },
+      {
+       "id": 2077767,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1775002572,
+       "finished": 1775002576,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 614942,
+   "number": 1112,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1774397543,
+   "started": 1774397546,
+   "finished": 1774397569,
+   "commit": "556fbfdb3e5cad91c56f419251837145aafb9275",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 730553,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KMH5BNBRP1MYR1DK7RNWWJVM: exit code 1",
+     "started": 1774397546,
+     "finished": 1774397552,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2052678,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774397549,
+       "finished": 1774397550,
+       "type": "clone"
+      },
+      {
+       "id": 2052679,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1774397550,
+       "finished": 1774397551,
+       "type": "commands"
+      },
+      {
+       "id": 2052680,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2052681,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2052682,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 730554,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KMH5BNBYFMP7CQKWVVZM85E8: exit code 3",
+     "started": 1774397546,
+     "finished": 1774397569,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2052683,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774397548,
+       "finished": 1774397549,
+       "type": "clone"
+      },
+      {
+       "id": 2052684,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 3,
+       "started": 1774397549,
+       "finished": 1774397569,
+       "type": "commands"
+      },
+      {
+       "id": 2052685,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774397549,
+       "finished": 1774397551,
+       "type": "plugin"
+      },
+      {
+       "id": 2052686,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774397549,
+       "finished": 1774397552,
+       "type": "commands"
+      },
+      {
+       "id": 2052687,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774397549,
+       "finished": 1774397553,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 613619,
+   "number": 1111,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1774311324,
+   "started": 1774311328,
+   "finished": 1774311472,
+   "commit": "fc8498cd6ecff251054d077b7dd39eddd98509e3",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 729248,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KMEK4FBX8SCJ2MQ85D9XETCH: exit code 1",
+     "started": 1774311328,
+     "finished": 1774311463,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2049354,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311330,
+       "finished": 1774311331,
+       "type": "clone"
+      },
+      {
+       "id": 2049355,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311331,
+       "finished": 1774311356,
+       "type": "commands"
+      },
+      {
+       "id": 2049356,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1774311356,
+       "finished": 1774311462,
+       "type": "commands"
+      },
+      {
+       "id": 2049357,
+       "pid": 6,
+       "ppid": 1,
+       "name": "docker-dryrun",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1774311356,
+       "finished": 1774311365,
+       "type": "plugin"
+      },
+      {
+       "id": 2049358,
+       "pid": 7,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 2049359,
+       "pid": 8,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 729249,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KMEK4FC2ZKDV126HAAVPRQNG: exit code 1",
+     "started": 1774311328,
+     "finished": 1774311472,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 2049360,
+       "pid": 9,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311329,
+       "finished": 1774311331,
+       "type": "clone"
+      },
+      {
+       "id": 2049361,
+       "pid": 10,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1774311331,
+       "finished": 1774311472,
+       "type": "commands"
+      },
+      {
+       "id": 2049362,
+       "pid": 11,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311331,
+       "finished": 1774311332,
+       "type": "plugin"
+      },
+      {
+       "id": 2049363,
+       "pid": 12,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311331,
+       "finished": 1774311333,
+       "type": "commands"
+      },
+      {
+       "id": 2049364,
+       "pid": 13,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1774311331,
+       "finished": 1774311334,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 595118,
+   "number": 1110,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1773101991,
+   "started": 1773101993,
+   "finished": 1773102235,
+   "commit": "3349e5fd062fd8bd774397619ea7303d905722a5",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 709118,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KKAHTJ3Y4ZRKNMXS1TTGCH8Z: exit code 1",
+     "started": 1773101993,
+     "finished": 1773102177,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1995061,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101994,
+       "finished": 1773101995,
+       "type": "clone"
+      },
+      {
+       "id": 1995062,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101995,
+       "finished": 1773102029,
+       "type": "commands"
+      },
+      {
+       "id": 1995063,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1773102029,
+       "finished": 1773102176,
+       "type": "commands"
+      },
+      {
+       "id": 1995064,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1995065,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 709119,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KKAHTJ44SVBAG20FZPWGCDN2: exit code 1",
+     "started": 1773101993,
+     "finished": 1773102235,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1995066,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101994,
+       "finished": 1773101995,
+       "type": "clone"
+      },
+      {
+       "id": 1995067,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1773101995,
+       "finished": 1773102234,
+       "type": "commands"
+      },
+      {
+       "id": 1995068,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101995,
+       "finished": 1773102004,
+       "type": "plugin"
+      },
+      {
+       "id": 1995069,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101995,
+       "finished": 1773102001,
+       "type": "commands"
+      },
+      {
+       "id": 1995070,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1773101995,
+       "finished": 1773102012,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 571428,
+   "number": 1108,
+   "event": "push",
+   "status": "failure",
+   "created": 1771677928,
+   "started": 1771677929,
+   "finished": 1771678071,
+   "commit": "242c38caf5c05ad7765b8a74cc49dcd59d4e62fd",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/242c38caf5c05ad7765b8a74cc49dcd59d4e62fd",
+   "workflows": [
+    {
+     "id": 685466,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KJ03QKS53W1R65BPYE7SGVW8: exit code 1",
+     "started": 1771677929,
+     "finished": 1771678071,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1936414,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1771677929,
+       "finished": 1771677931,
+       "type": "clone"
+      },
+      {
+       "id": 1936415,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1771677931,
+       "finished": 1771677958,
+       "type": "commands"
+      },
+      {
+       "id": 1936416,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1771677958,
+       "finished": 1771678071,
+       "type": "commands"
+      },
+      {
+       "id": 1936417,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1771677958,
+       "finished": 1771677969,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 545764,
+   "number": 1107,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1770164901,
+   "started": 1770164903,
+   "finished": 1770165217,
+   "commit": "00bba12bab6890d218cef168cca5509268ebb606",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 655926,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KGK0SNT9ZR7QFZC650KTF877: exit code 1",
+     "started": 1770164903,
+     "finished": 1770165158,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1863824,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164904,
+       "finished": 1770164907,
+       "type": "clone"
+      },
+      {
+       "id": 1863825,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164907,
+       "finished": 1770164986,
+       "type": "commands"
+      },
+      {
+       "id": 1863826,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1770164986,
+       "finished": 1770165157,
+       "type": "commands"
+      },
+      {
+       "id": 1863827,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1863828,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 655927,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KGK0SNTJDHRNKDG9M86X8S3T: exit code 1",
+     "started": 1770164903,
+     "finished": 1770165217,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1863829,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164903,
+       "finished": 1770164907,
+       "type": "clone"
+      },
+      {
+       "id": 1863830,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1770164907,
+       "finished": 1770165216,
+       "type": "commands"
+      },
+      {
+       "id": 1863831,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164907,
+       "finished": 1770164910,
+       "type": "plugin"
+      },
+      {
+       "id": 1863832,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164907,
+       "finished": 1770164913,
+       "type": "commands"
+      },
+      {
+       "id": 1863833,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1770164907,
+       "finished": 1770164918,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 540336,
+   "number": 1106,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1769790743,
+   "started": 1769791597,
+   "finished": 1769791772,
+   "commit": "143cfcfd1d465701e07707d00c840d07727eb863",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 648949,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "Canceled",
+     "started": 1769791597,
+     "finished": 1769791772,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1846368,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791598,
+       "finished": 1769791601,
+       "type": "clone"
+      },
+      {
+       "id": 1846369,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791601,
+       "finished": 1769791650,
+       "type": "commands"
+      },
+      {
+       "id": 1846370,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "error during connect: Get \"http://%2Fvar%2Frun%2Fdocker.sock/v1.45/containers/wp_01KG7VZ975DYND80SWC9TVFM91/json\": received signal: 0xc0002fcf50",
+       "exit_code": 126,
+       "started": 1769791650,
+       "finished": 1769791772,
+       "type": "commands"
+      },
+      {
+       "id": 1846371,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1846372,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 648950,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "Canceled",
+     "started": 1769791609,
+     "finished": 1769791772,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1846373,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791610,
+       "finished": 1769791613,
+       "type": "clone"
+      },
+      {
+       "id": 1846374,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "error during connect: Get \"http://%2Fvar%2Frun%2Fdocker.sock/v1.45/containers/wp_01KG7VZ97F1K4DEFKSE9VN0EWV/json\": received signal: 0xc000dcd5e0",
+       "exit_code": 126,
+       "started": 1769791613,
+       "finished": 1769791772,
+       "type": "commands"
+      },
+      {
+       "id": 1846375,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791613,
+       "finished": 1769791621,
+       "type": "plugin"
+      },
+      {
+       "id": 1846376,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791613,
+       "finished": 1769791627,
+       "type": "commands"
+      },
+      {
+       "id": 1846377,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769791613,
+       "finished": 1769791642,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 539188,
+   "number": 1104,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1769559918,
+   "started": 1769560170,
+   "finished": 1769561615,
+   "commit": "8e84145375ed93c3ed3fd11c8aea751da1dc20dc",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 647846,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KG0ZV20X7WYSPP94E8Z5EFQW: exit code 1",
+     "started": 1769560170,
+     "finished": 1769561615,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1843626,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560197,
+       "finished": 1769560454,
+       "type": "clone"
+      },
+      {
+       "id": 1843627,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560454,
+       "finished": 1769561195,
+       "type": "commands"
+      },
+      {
+       "id": 1843628,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1769561195,
+       "finished": 1769561588,
+       "type": "commands"
+      },
+      {
+       "id": 1843629,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1843630,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 647847,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KG0ZV212QNRWKCG5FEGZFNC6: exit code 1",
+     "started": 1769560198,
+     "finished": 1769561274,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1843631,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560211,
+       "finished": 1769560394,
+       "type": "clone"
+      },
+      {
+       "id": 1843632,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1769560394,
+       "finished": 1769561254,
+       "type": "commands"
+      },
+      {
+       "id": 1843633,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560394,
+       "finished": 1769561019,
+       "type": "plugin"
+      },
+      {
+       "id": 1843634,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560394,
+       "finished": 1769561171,
+       "type": "commands"
+      },
+      {
+       "id": 1843635,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769560394,
+       "finished": 1769561149,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 535441,
+   "number": 1102,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1769301136,
+   "started": 1769301568,
+   "finished": 1769302833,
+   "commit": "45a0ddf37c10192da95a707e070b10bf9eb953a1",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 643698,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KFS91N54DQD3FJ3GPQP3XMKZ: exit code 1",
+     "started": 1769301568,
+     "finished": 1769302833,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1833450,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301600,
+       "finished": 1769301855,
+       "type": "clone"
+      },
+      {
+       "id": 1833451,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301855,
+       "finished": 1769302286,
+       "type": "commands"
+      },
+      {
+       "id": 1833452,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1769302286,
+       "finished": 1769302828,
+       "type": "commands"
+      },
+      {
+       "id": 1833453,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1833454,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 643699,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KFS91N5EPVG0Y0HMGGNHRSV7: exit code 1",
+     "started": 1769301601,
+     "finished": 1769302679,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1833455,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301617,
+       "finished": 1769301865,
+       "type": "clone"
+      },
+      {
+       "id": 1833456,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1769301865,
+       "finished": 1769302665,
+       "type": "commands"
+      },
+      {
+       "id": 1833457,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301865,
+       "finished": 1769302314,
+       "type": "plugin"
+      },
+      {
+       "id": 1833458,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301865,
+       "finished": 1769302383,
+       "type": "commands"
+      },
+      {
+       "id": 1833459,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1769301865,
+       "finished": 1769302334,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 534312,
+   "number": 1101,
+   "event": "pull_request",
+   "status": "blocked",
+   "created": 1769213944,
+   "started": 0,
+   "finished": 0,
+   "commit": "d134c442ff568a86d17e119ac3923b41773f3f51",
+   "branch": "main",
+   "ref": "refs/pull/546/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/546",
+   "workflows": [
+    {
+     "id": 642422,
+     "pid": 1,
+     "name": "build",
+     "state": "blocked",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1830315,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1830316,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830317,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830318,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830319,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 642423,
+     "pid": 2,
+     "name": "lint",
+     "state": "blocked",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1830320,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1830321,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830322,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      },
+      {
+       "id": 1830323,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830324,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 534250,
+   "number": 1100,
+   "event": "pull_request",
+   "status": "blocked",
+   "created": 1769212435,
+   "started": 0,
+   "finished": 0,
+   "commit": "2c4706ec36d99a28a214b42c611606abeff59e63",
+   "branch": "main",
+   "ref": "refs/pull/545/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/545",
+   "workflows": [
+    {
+     "id": 642377,
+     "pid": 1,
+     "name": "build",
+     "state": "blocked",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1830198,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1830199,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830200,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830201,
+       "pid": 6,
+       "ppid": 1,
+       "name": "docker-dryrun",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      },
+      {
+       "id": 1830202,
+       "pid": 7,
+       "ppid": 1,
+       "name": "test",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830203,
+       "pid": 8,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 642378,
+     "pid": 2,
+     "name": "lint",
+     "state": "blocked",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1830204,
+       "pid": 9,
+       "ppid": 2,
+       "name": "clone",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1830205,
+       "pid": 10,
+       "ppid": 2,
+       "name": "lint",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830206,
+       "pid": 11,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      },
+      {
+       "id": 1830207,
+       "pid": 12,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1830208,
+       "pid": 13,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 530401,
+   "number": 1099,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768955851,
+   "started": 1768955852,
+   "finished": 1768956763,
+   "commit": "b8e26ae527e9258ead77f152feda95bdd2c0970f",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 637467,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KFEZRD2P6H196852JRSS2ZDG: exit code 1",
+     "started": 1768955852,
+     "finished": 1768956763,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1818124,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955928,
+       "finished": 1768955996,
+       "type": "clone"
+      },
+      {
+       "id": 1818125,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955996,
+       "finished": 1768956537,
+       "type": "commands"
+      },
+      {
+       "id": 1818126,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768956537,
+       "finished": 1768956757,
+       "type": "commands"
+      },
+      {
+       "id": 1818127,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1818128,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 637468,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KFEZRD2TV4YBV1H506C89M2B: exit code 1",
+     "started": 1768955852,
+     "finished": 1768956588,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1818129,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955892,
+       "finished": 1768955992,
+       "type": "clone"
+      },
+      {
+       "id": 1818130,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768955992,
+       "finished": 1768956575,
+       "type": "commands"
+      },
+      {
+       "id": 1818131,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955992,
+       "finished": 1768956216,
+       "type": "plugin"
+      },
+      {
+       "id": 1818132,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955992,
+       "finished": 1768956377,
+       "type": "commands"
+      },
+      {
+       "id": 1818133,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768955992,
+       "finished": 1768956351,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 529396,
+   "number": 1098,
+   "event": "push",
+   "status": "failure",
+   "created": 1768872883,
+   "started": 1768872954,
+   "finished": 1768873680,
+   "commit": "1181610a7e5a6f1598978421841da01d0c32067b",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/1181610a7e5a6f1598978421841da01d0c32067b",
+   "workflows": [
+    {
+     "id": 636116,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KFCGME438BGGBW02AZ61F0RB: exit code 1",
+     "started": 1768872954,
+     "finished": 1768873680,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1814767,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872958,
+       "finished": 1768873020,
+       "type": "clone"
+      },
+      {
+       "id": 1814768,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768873020,
+       "finished": 1768873349,
+       "type": "commands"
+      },
+      {
+       "id": 1814769,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768873349,
+       "finished": 1768873641,
+       "type": "commands"
+      },
+      {
+       "id": 1814770,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768873349,
+       "finished": 1768873498,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 529367,
+   "number": 1097,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768868436,
+   "started": 1768872054,
+   "finished": 1768872874,
+   "commit": "b3795c3e068d5a6dce6f6fcddf020fd791756b1f",
+   "branch": "main",
+   "ref": "refs/pull/541/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/541",
+   "workflows": [
+    {
+     "id": 636084,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768872054,
+     "finished": 1768872874,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1814700,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872059,
+       "finished": 1768872083,
+       "type": "clone"
+      },
+      {
+       "id": 1814701,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872083,
+       "finished": 1768872452,
+       "type": "commands"
+      },
+      {
+       "id": 1814702,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872452,
+       "finished": 1768872596,
+       "type": "commands"
+      },
+      {
+       "id": 1814703,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872596,
+       "finished": 1768872862,
+       "type": "commands"
+      },
+      {
+       "id": 1814704,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768872596,
+       "finished": 1768872864,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 636085,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768872055,
+     "finished": 1768872501,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1814705,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872060,
+       "finished": 1768872081,
+       "type": "clone"
+      },
+      {
+       "id": 1814706,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872081,
+       "finished": 1768872491,
+       "type": "commands"
+      },
+      {
+       "id": 1814707,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872081,
+       "finished": 1768872112,
+       "type": "plugin"
+      },
+      {
+       "id": 1814708,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872081,
+       "finished": 1768872264,
+       "type": "commands"
+      },
+      {
+       "id": 1814709,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768872081,
+       "finished": 1768872371,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 529363,
+   "number": 1096,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768868420,
+   "started": 1768868421,
+   "finished": 1768869352,
+   "commit": "97171ef6b4be28de92ed6299e97209456248f3ea",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 636048,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KFCCC6YAZ0SWTXPA5JKAN4CG: exit code 1",
+     "started": 1768868421,
+     "finished": 1768869352,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1814591,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868451,
+       "finished": 1768868553,
+       "type": "clone"
+      },
+      {
+       "id": 1814592,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868553,
+       "finished": 1768869111,
+       "type": "commands"
+      },
+      {
+       "id": 1814593,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768869111,
+       "finished": 1768869341,
+       "type": "commands"
+      },
+      {
+       "id": 1814594,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1814595,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 636049,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KFCCC6YEWZZ0F6GZ62MBSF8M: exit code 1",
+     "started": 1768868421,
+     "finished": 1768869164,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1814596,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868438,
+       "finished": 1768868528,
+       "type": "clone"
+      },
+      {
+       "id": 1814597,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768868528,
+       "finished": 1768869161,
+       "type": "commands"
+      },
+      {
+       "id": 1814598,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868528,
+       "finished": 1768868863,
+       "type": "plugin"
+      },
+      {
+       "id": 1814599,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868528,
+       "finished": 1768869078,
+       "type": "commands"
+      },
+      {
+       "id": 1814600,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768868528,
+       "finished": 1768868952,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 528243,
+   "number": 1095,
+   "event": "push",
+   "status": "success",
+   "created": 1768784015,
+   "started": 1768784016,
+   "finished": 1768785387,
+   "commit": "9f6342a7dd646f80ef6eac520c19fd954f628684",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/9f6342a7dd646f80ef6eac520c19fd954f628684",
+   "workflows": [
+    {
+     "id": 634084,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768784016,
+     "finished": 1768785387,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810212,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768784021,
+       "finished": 1768784464,
+       "type": "clone"
+      },
+      {
+       "id": 1810213,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768784464,
+       "finished": 1768784914,
+       "type": "commands"
+      },
+      {
+       "id": 1810214,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768784914,
+       "finished": 1768785126,
+       "type": "commands"
+      },
+      {
+       "id": 1810215,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768784914,
+       "finished": 1768785366,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 528241,
+   "number": 1094,
+   "event": "push",
+   "status": "failure",
+   "created": 1768784009,
+   "started": 1768784010,
+   "finished": 1768784073,
+   "commit": "86fa9b806b48ba08bd4e5fd4dc1d142a53dcd45a",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/86fa9b806b48ba08bd4e5fd4dc1d142a53dcd45a",
+   "workflows": [
+    {
+     "id": 634083,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "Canceled",
+     "started": 1768784010,
+     "finished": 1768784073,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810208,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "failure",
+       "error": "Post \"http://%2Fvar%2Frun%2Fdocker.sock/v1.45/networks/wp_01kf9vw6ty7nzps0vp1szbpgkm_0_default/connect\": context canceled",
+       "exit_code": 126,
+       "started": 1768784013,
+       "finished": 1768784016,
+       "type": "clone"
+      },
+      {
+       "id": 1810209,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1810210,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1810211,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 528207,
+   "number": 1093,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768782090,
+   "started": 1768782210,
+   "finished": 1768784006,
+   "commit": "661c2bb57689c51de300458a3f3498cc6dc4ea70",
+   "branch": "main",
+   "ref": "refs/pull/543/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/543",
+   "workflows": [
+    {
+     "id": 634043,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768782210,
+     "finished": 1768784006,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810113,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782213,
+       "finished": 1768782369,
+       "type": "clone"
+      },
+      {
+       "id": 1810114,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782369,
+       "finished": 1768782950,
+       "type": "commands"
+      },
+      {
+       "id": 1810115,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782950,
+       "finished": 1768783654,
+       "type": "commands"
+      },
+      {
+       "id": 1810116,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768783654,
+       "finished": 1768784001,
+       "type": "commands"
+      },
+      {
+       "id": 1810117,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768783654,
+       "finished": 1768783997,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 634044,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768782212,
+     "finished": 1768783272,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810118,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782215,
+       "finished": 1768782376,
+       "type": "clone"
+      },
+      {
+       "id": 1810119,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782376,
+       "finished": 1768783266,
+       "type": "commands"
+      },
+      {
+       "id": 1810120,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782376,
+       "finished": 1768782813,
+       "type": "plugin"
+      },
+      {
+       "id": 1810121,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782376,
+       "finished": 1768782811,
+       "type": "commands"
+      },
+      {
+       "id": 1810122,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782376,
+       "finished": 1768782863,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 528206,
+   "number": 1092,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768782085,
+   "started": 1768782140,
+   "finished": 1768784011,
+   "commit": "e216d4ed5623e114907980703fbdc806f6d12b67",
+   "branch": "main",
+   "ref": "refs/pull/542/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/542",
+   "workflows": [
+    {
+     "id": 634041,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768782140,
+     "finished": 1768784011,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810102,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782169,
+       "finished": 1768782359,
+       "type": "clone"
+      },
+      {
+       "id": 1810103,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782359,
+       "finished": 1768782777,
+       "type": "commands"
+      },
+      {
+       "id": 1810104,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782777,
+       "finished": 1768783650,
+       "type": "commands"
+      },
+      {
+       "id": 1810105,
+       "pid": 6,
+       "ppid": 1,
+       "name": "docker-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782777,
+       "finished": 1768783670,
+       "type": "plugin"
+      },
+      {
+       "id": 1810106,
+       "pid": 7,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768783670,
+       "finished": 1768783995,
+       "type": "commands"
+      },
+      {
+       "id": 1810107,
+       "pid": 8,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768783670,
+       "finished": 1768783999,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 634042,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768782196,
+     "finished": 1768783271,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1810108,
+       "pid": 9,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782203,
+       "finished": 1768782360,
+       "type": "clone"
+      },
+      {
+       "id": 1810109,
+       "pid": 10,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782360,
+       "finished": 1768783257,
+       "type": "commands"
+      },
+      {
+       "id": 1810110,
+       "pid": 11,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782360,
+       "finished": 1768782650,
+       "type": "plugin"
+      },
+      {
+       "id": 1810111,
+       "pid": 12,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782360,
+       "finished": 1768782675,
+       "type": "commands"
+      },
+      {
+       "id": 1810112,
+       "pid": 13,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768782360,
+       "finished": 1768782671,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 524495,
+   "number": 1091,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768522849,
+   "started": 1768523016,
+   "finished": 1768523821,
+   "commit": "4ee7c3528bbd3babe359752b518efe156eb515d5",
+   "branch": "main",
+   "ref": "refs/pull/541/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/541",
+   "workflows": [
+    {
+     "id": 628808,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KF22T7KDRXC7KDRJ8GPZQHDW: exit code 1",
+     "started": 1768523016,
+     "finished": 1768523821,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1797847,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523019,
+       "finished": 1768523114,
+       "type": "clone"
+      },
+      {
+       "id": 1797848,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523114,
+       "finished": 1768523459,
+       "type": "commands"
+      },
+      {
+       "id": 1797849,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523459,
+       "finished": 1768523817,
+       "type": "commands"
+      },
+      {
+       "id": 1797850,
+       "pid": 6,
+       "ppid": 1,
+       "name": "docker-dryrun",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768523459,
+       "finished": 1768523738,
+       "type": "plugin"
+      },
+      {
+       "id": 1797851,
+       "pid": 7,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1797852,
+       "pid": 8,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 628809,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768523029,
+     "finished": 1768523733,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1797853,
+       "pid": 9,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523033,
+       "finished": 1768523115,
+       "type": "clone"
+      },
+      {
+       "id": 1797854,
+       "pid": 10,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523115,
+       "finished": 1768523718,
+       "type": "commands"
+      },
+      {
+       "id": 1797855,
+       "pid": 11,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523115,
+       "finished": 1768523555,
+       "type": "plugin"
+      },
+      {
+       "id": 1797856,
+       "pid": 12,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523115,
+       "finished": 1768523697,
+       "type": "commands"
+      },
+      {
+       "id": 1797857,
+       "pid": 13,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768523115,
+       "finished": 1768523500,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 522148,
+   "number": 1090,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768350164,
+   "started": 1768350165,
+   "finished": 1768350987,
+   "commit": "f6027db89d2ccbe81beacd36689a53d4d9ef969b",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 626637,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KEWY4A3F6RK619XD55HJ69MH: exit code 1",
+     "started": 1768350165,
+     "finished": 1768350929,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1792692,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350180,
+       "finished": 1768350329,
+       "type": "clone"
+      },
+      {
+       "id": 1792693,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350329,
+       "finished": 1768350663,
+       "type": "commands"
+      },
+      {
+       "id": 1792694,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768350663,
+       "finished": 1768350887,
+       "type": "commands"
+      },
+      {
+       "id": 1792695,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1792696,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 626638,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KEWY4A3KSMWVGH1Y82189CB6: exit code 1",
+     "started": 1768350165,
+     "finished": 1768350987,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1792697,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350175,
+       "finished": 1768350332,
+       "type": "clone"
+      },
+      {
+       "id": 1792698,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768350332,
+       "finished": 1768350984,
+       "type": "commands"
+      },
+      {
+       "id": 1792699,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350332,
+       "finished": 1768350668,
+       "type": "plugin"
+      },
+      {
+       "id": 1792700,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350332,
+       "finished": 1768350677,
+       "type": "commands"
+      },
+      {
+       "id": 1792701,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350332,
+       "finished": 1768350666,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 522135,
+   "number": 1089,
+   "event": "push",
+   "status": "success",
+   "created": 1768349763,
+   "started": 1768349764,
+   "finished": 1768350977,
+   "commit": "99550acda4c6535adac56a76bcd38fd58e8f5b6d",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/99550acda4c6535adac56a76bcd38fd58e8f5b6d",
+   "workflows": [
+    {
+     "id": 626633,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768349764,
+     "finished": 1768350977,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1792676,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768349768,
+       "finished": 1768349779,
+       "type": "clone"
+      },
+      {
+       "id": 1792677,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768349779,
+       "finished": 1768350033,
+       "type": "commands"
+      },
+      {
+       "id": 1792678,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350033,
+       "finished": 1768350655,
+       "type": "commands"
+      },
+      {
+       "id": 1792679,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768350033,
+       "finished": 1768350974,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 520953,
+   "number": 1087,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768263949,
+   "started": 1768264249,
+   "finished": 1768266495,
+   "commit": "3dfa370437d4033232e3cd0808f190bd5fa9a7f7",
+   "branch": "main",
+   "ref": "refs/pull/533/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/533",
+   "workflows": [
+    {
+     "id": 625450,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768264249,
+     "finished": 1768266495,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1789939,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264254,
+       "finished": 1768264698,
+       "type": "clone"
+      },
+      {
+       "id": 1789940,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264698,
+       "finished": 1768265413,
+       "type": "commands"
+      },
+      {
+       "id": 1789941,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768265413,
+       "finished": 1768265853,
+       "type": "commands"
+      },
+      {
+       "id": 1789942,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768265853,
+       "finished": 1768266407,
+       "type": "commands"
+      },
+      {
+       "id": 1789943,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768265853,
+       "finished": 1768266463,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 625451,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768264256,
+     "finished": 1768265782,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1789944,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264263,
+       "finished": 1768264770,
+       "type": "clone"
+      },
+      {
+       "id": 1789945,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264770,
+       "finished": 1768265729,
+       "type": "commands"
+      },
+      {
+       "id": 1789946,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264770,
+       "finished": 1768265442,
+       "type": "plugin"
+      },
+      {
+       "id": 1789947,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264770,
+       "finished": 1768265528,
+       "type": "commands"
+      },
+      {
+       "id": 1789948,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264770,
+       "finished": 1768265651,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 520950,
+   "number": 1086,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768263924,
+   "started": 1768264240,
+   "finished": 1768265859,
+   "commit": "0fef169c3c1cff071ff7a1927a4479ae49124dc6",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 625448,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KETBWEVYCGH1T94RSNBZ0QKE: exit code 1",
+     "started": 1768264240,
+     "finished": 1768265859,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1789929,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264245,
+       "finished": 1768264656,
+       "type": "clone"
+      },
+      {
+       "id": 1789930,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264656,
+       "finished": 1768265427,
+       "type": "commands"
+      },
+      {
+       "id": 1789931,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768265427,
+       "finished": 1768265852,
+       "type": "commands"
+      },
+      {
+       "id": 1789932,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1789933,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 625449,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KETBWEW4WF5QWRQ18NS8AMXG: exit code 1",
+     "started": 1768264247,
+     "finished": 1768265712,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1789934,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264251,
+       "finished": 1768264636,
+       "type": "clone"
+      },
+      {
+       "id": 1789935,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768264636,
+       "finished": 1768265467,
+       "type": "commands"
+      },
+      {
+       "id": 1789936,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264636,
+       "finished": 1768265149,
+       "type": "plugin"
+      },
+      {
+       "id": 1789937,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264636,
+       "finished": 1768265436,
+       "type": "commands"
+      },
+      {
+       "id": 1789938,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768264636,
+       "finished": 1768265226,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 519714,
+   "number": 1085,
+   "event": "push",
+   "status": "success",
+   "created": 1768180913,
+   "started": 1768182463,
+   "finished": 1768183315,
+   "commit": "6e094016cb3a62ef0fa12430f76f631e6d3473d6",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/6e094016cb3a62ef0fa12430f76f631e6d3473d6",
+   "workflows": [
+    {
+     "id": 623608,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768182463,
+     "finished": 1768183315,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785940,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768182478,
+       "finished": 1768182553,
+       "type": "clone"
+      },
+      {
+       "id": 1785941,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768182553,
+       "finished": 1768182922,
+       "type": "commands"
+      },
+      {
+       "id": 1785942,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768182922,
+       "finished": 1768183134,
+       "type": "commands"
+      },
+      {
+       "id": 1785943,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768182922,
+       "finished": 1768183311,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 519712,
+   "number": 1084,
+   "event": "push",
+   "status": "killed",
+   "created": 1768180908,
+   "started": 0,
+   "finished": 1768180914,
+   "commit": "b333d7677cdc4c25fc80e678024deabfd9664351",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/b333d7677cdc4c25fc80e678024deabfd9664351",
+   "workflows": [
+    {
+     "id": 623607,
+     "pid": 1,
+     "name": "build",
+     "state": "skipped",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785936,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1785937,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1785938,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1785939,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 519672,
+   "number": 1083,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768179153,
+   "started": 1768179515,
+   "finished": 1768180903,
+   "commit": "9423da9acc647aad966f97dc3b3084451c4e95ca",
+   "branch": "main",
+   "ref": "refs/pull/539/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/539",
+   "workflows": [
+    {
+     "id": 623535,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768179515,
+     "finished": 1768180903,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785726,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179518,
+       "finished": 1768179567,
+       "type": "clone"
+      },
+      {
+       "id": 1785727,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179567,
+       "finished": 1768180161,
+       "type": "commands"
+      },
+      {
+       "id": 1785728,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768180161,
+       "finished": 1768180521,
+       "type": "commands"
+      },
+      {
+       "id": 1785729,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768180521,
+       "finished": 1768180882,
+       "type": "commands"
+      },
+      {
+       "id": 1785730,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768180521,
+       "finished": 1768180870,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 623536,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768179529,
+     "finished": 1768180339,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785731,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179532,
+       "finished": 1768179654,
+       "type": "clone"
+      },
+      {
+       "id": 1785732,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179654,
+       "finished": 1768180330,
+       "type": "commands"
+      },
+      {
+       "id": 1785733,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179654,
+       "finished": 1768179967,
+       "type": "plugin"
+      },
+      {
+       "id": 1785734,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179654,
+       "finished": 1768180104,
+       "type": "commands"
+      },
+      {
+       "id": 1785735,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179654,
+       "finished": 1768180124,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 519671,
+   "number": 1082,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1768179148,
+   "started": 1768179510,
+   "finished": 1768180907,
+   "commit": "c4dfa630e872530d034e30f438ddcf67ba735ffb",
+   "branch": "main",
+   "ref": "refs/pull/538/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/538",
+   "workflows": [
+    {
+     "id": 623533,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1768179510,
+     "finished": 1768180907,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785716,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179513,
+       "finished": 1768179562,
+       "type": "clone"
+      },
+      {
+       "id": 1785717,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179562,
+       "finished": 1768179963,
+       "type": "commands"
+      },
+      {
+       "id": 1785718,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179963,
+       "finished": 1768180524,
+       "type": "commands"
+      },
+      {
+       "id": 1785719,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768180524,
+       "finished": 1768180891,
+       "type": "commands"
+      },
+      {
+       "id": 1785720,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768180524,
+       "finished": 1768180883,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 623534,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1768179514,
+     "finished": 1768180379,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1785721,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179517,
+       "finished": 1768179564,
+       "type": "clone"
+      },
+      {
+       "id": 1785722,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179564,
+       "finished": 1768180333,
+       "type": "commands"
+      },
+      {
+       "id": 1785723,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179564,
+       "finished": 1768179947,
+       "type": "plugin"
+      },
+      {
+       "id": 1785724,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179564,
+       "finished": 1768179786,
+       "type": "commands"
+      },
+      {
+       "id": 1785725,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768179564,
+       "finished": 1768179867,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 518594,
+   "number": 1081,
+   "event": "push",
+   "status": "error",
+   "created": 1768091545,
+   "started": 1768091545,
+   "finished": 1768091545,
+   "commit": "9f81fd9f875fc93bd5d91ec76c9fe3123138c09b",
+   "branch": "renovate/woodpeckerci-plugin-docker-buildx-6.x",
+   "ref": "refs/heads/renovate/woodpeckerci-plugin-docker-buildx-6.x",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/9f81fd9f875fc93bd5d91ec76c9fe3123138c09b",
+   "workflows": null
+  },
+  {
+   "id": 517168,
+   "number": 1080,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1768004898,
+   "started": 1768004899,
+   "finished": 1768005567,
+   "commit": "fee808a9a7c04031e175f20beba3ddba6c72edd2",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 620980,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KEJMVM8FJ6KJAFHW0FYD79J7: exit code 1",
+     "started": 1768004899,
+     "finished": 1768005560,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1778799,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004919,
+       "finished": 1768004994,
+       "type": "clone"
+      },
+      {
+       "id": 1778800,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004994,
+       "finished": 1768005271,
+       "type": "commands"
+      },
+      {
+       "id": 1778801,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768005271,
+       "finished": 1768005551,
+       "type": "commands"
+      },
+      {
+       "id": 1778802,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1778803,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 620981,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KEJMVM8KNNESQNGG1TCBXYJ1: exit code 1",
+     "started": 1768004899,
+     "finished": 1768005567,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1778804,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004917,
+       "finished": 1768004994,
+       "type": "clone"
+      },
+      {
+       "id": 1778805,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1768004994,
+       "finished": 1768005564,
+       "type": "commands"
+      },
+      {
+       "id": 1778806,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004994,
+       "finished": 1768005185,
+       "type": "plugin"
+      },
+      {
+       "id": 1778807,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004994,
+       "finished": 1768005184,
+       "type": "commands"
+      },
+      {
+       "id": 1778808,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1768004994,
+       "finished": 1768005199,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 490538,
+   "number": 1079,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1765930694,
+   "started": 1765930695,
+   "finished": 1765931279,
+   "commit": "8518f186f5ac75d89ad35b8e6426c8e05cc9bb35",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 594259,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KCMTQXQ1DMV16WAMS73A0W4Y: exit code 1",
+     "started": 1765930695,
+     "finished": 1765931259,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1712226,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930704,
+       "finished": 1765930768,
+       "type": "clone"
+      },
+      {
+       "id": 1712227,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930768,
+       "finished": 1765931019,
+       "type": "commands"
+      },
+      {
+       "id": 1712228,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765931019,
+       "finished": 1765931249,
+       "type": "commands"
+      },
+      {
+       "id": 1712229,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1712230,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 594260,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KCMTQXQ9Q43VXYT0YTY4E4YC: exit code 1",
+     "started": 1765930695,
+     "finished": 1765931279,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1712231,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930709,
+       "finished": 1765930769,
+       "type": "clone"
+      },
+      {
+       "id": 1712232,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765930769,
+       "finished": 1765931278,
+       "type": "commands"
+      },
+      {
+       "id": 1712233,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930769,
+       "finished": 1765931045,
+       "type": "plugin"
+      },
+      {
+       "id": 1712234,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930769,
+       "finished": 1765931053,
+       "type": "commands"
+      },
+      {
+       "id": 1712235,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765930769,
+       "finished": 1765931071,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 489521,
+   "number": 1078,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1765844416,
+   "started": 1765844417,
+   "finished": 1765845688,
+   "commit": "0414626538785632cd9ff3694adaf754f347cfbe",
+   "branch": "main",
+   "ref": "refs/pull/533/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/533",
+   "workflows": [
+    {
+     "id": 593310,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765844417,
+     "finished": 1765845688,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1710021,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844457,
+       "finished": 1765844524,
+       "type": "clone"
+      },
+      {
+       "id": 1710022,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844524,
+       "finished": 1765845123,
+       "type": "commands"
+      },
+      {
+       "id": 1710023,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765845123,
+       "finished": 1765845561,
+       "type": "commands"
+      },
+      {
+       "id": 1710024,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765845561,
+       "finished": 1765845686,
+       "type": "commands"
+      },
+      {
+       "id": 1710025,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765845561,
+       "finished": 1765845687,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 593311,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KCJ8EXZSK39723HP4P5ADY8Q: exit code 4",
+     "started": 1765844417,
+     "finished": 1765845568,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1710026,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844460,
+       "finished": 1765844517,
+       "type": "clone"
+      },
+      {
+       "id": 1710027,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 4,
+       "started": 1765844517,
+       "finished": 1765845564,
+       "type": "commands"
+      },
+      {
+       "id": 1710028,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844517,
+       "finished": 1765844681,
+       "type": "plugin"
+      },
+      {
+       "id": 1710029,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844517,
+       "finished": 1765844874,
+       "type": "commands"
+      },
+      {
+       "id": 1710030,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844517,
+       "finished": 1765844918,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 489518,
+   "number": 1077,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1765844405,
+   "started": 1765844406,
+   "finished": 1765845564,
+   "commit": "e36cd987cf20c7eae5cd1ef2d091bd92a43b774a",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 593308,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KCJ8EKKXBGNEN2W4NNR18TDE: exit code 1",
+     "started": 1765844406,
+     "finished": 1765845564,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1710011,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844447,
+       "finished": 1765844529,
+       "type": "clone"
+      },
+      {
+       "id": 1710012,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844529,
+       "finished": 1765845131,
+       "type": "commands"
+      },
+      {
+       "id": 1710013,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765845131,
+       "finished": 1765845562,
+       "type": "commands"
+      },
+      {
+       "id": 1710014,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1710015,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 593309,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KCJ8EKM20A42PW1AMGWVNJWC: exit code 4",
+     "started": 1765844406,
+     "finished": 1765845557,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1710016,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844421,
+       "finished": 1765844504,
+       "type": "clone"
+      },
+      {
+       "id": 1710017,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 4,
+       "started": 1765844504,
+       "finished": 1765845532,
+       "type": "commands"
+      },
+      {
+       "id": 1710018,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844504,
+       "finished": 1765844801,
+       "type": "plugin"
+      },
+      {
+       "id": 1710019,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844504,
+       "finished": 1765844851,
+       "type": "commands"
+      },
+      {
+       "id": 1710020,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765844504,
+       "finished": 1765844864,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 488375,
+   "number": 1075,
+   "event": "push",
+   "status": "success",
+   "created": 1765760915,
+   "started": 1765761049,
+   "finished": 1765761903,
+   "commit": "b1899383157f0ea8834df35d0c4edc536ce92577",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/b1899383157f0ea8834df35d0c4edc536ce92577",
+   "workflows": [
+    {
+     "id": 592170,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765761049,
+     "finished": 1765761903,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707294,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765761067,
+       "finished": 1765761148,
+       "type": "clone"
+      },
+      {
+       "id": 1707295,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765761148,
+       "finished": 1765761567,
+       "type": "commands"
+      },
+      {
+       "id": 1707296,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765761567,
+       "finished": 1765761765,
+       "type": "commands"
+      },
+      {
+       "id": 1707297,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765761567,
+       "finished": 1765761902,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 488337,
+   "number": 1074,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1765758177,
+   "started": 1765758415,
+   "finished": 1765760900,
+   "commit": "f9ff4c411abebdb85232a662a2b225bac2ef06e2",
+   "branch": "main",
+   "ref": "refs/pull/533/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/533",
+   "workflows": [
+    {
+     "id": 592129,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765758415,
+     "finished": 1765760900,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707200,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758421,
+       "finished": 1765758639,
+       "type": "clone"
+      },
+      {
+       "id": 1707201,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758639,
+       "finished": 1765759942,
+       "type": "commands"
+      },
+      {
+       "id": 1707202,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765759942,
+       "finished": 1765760402,
+       "type": "commands"
+      },
+      {
+       "id": 1707203,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765760402,
+       "finished": 1765760863,
+       "type": "commands"
+      },
+      {
+       "id": 1707204,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765760402,
+       "finished": 1765760878,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 592130,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1765758420,
+     "finished": 1765760092,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707205,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758424,
+       "finished": 1765758674,
+       "type": "clone"
+      },
+      {
+       "id": 1707206,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758674,
+       "finished": 1765759952,
+       "type": "commands"
+      },
+      {
+       "id": 1707207,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758674,
+       "finished": 1765759961,
+       "type": "plugin"
+      },
+      {
+       "id": 1707208,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758674,
+       "finished": 1765759984,
+       "type": "commands"
+      },
+      {
+       "id": 1707209,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758674,
+       "finished": 1765760032,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 488335,
+   "number": 1073,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1765758160,
+   "started": 1765758392,
+   "finished": 1765760907,
+   "commit": "d7c8d138549bf9803dae2fe8bdccd34fcf6da999",
+   "branch": "main",
+   "ref": "refs/pull/523/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/523",
+   "workflows": [
+    {
+     "id": 592127,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765758392,
+     "finished": 1765760907,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707190,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758396,
+       "finished": 1765758606,
+       "type": "clone"
+      },
+      {
+       "id": 1707191,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758606,
+       "finished": 1765759852,
+       "type": "commands"
+      },
+      {
+       "id": 1707192,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765759852,
+       "finished": 1765760447,
+       "type": "commands"
+      },
+      {
+       "id": 1707193,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765760447,
+       "finished": 1765760890,
+       "type": "commands"
+      },
+      {
+       "id": 1707194,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765760447,
+       "finished": 1765760882,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 592128,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1765758395,
+     "finished": 1765760002,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707195,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758398,
+       "finished": 1765758607,
+       "type": "clone"
+      },
+      {
+       "id": 1707196,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758607,
+       "finished": 1765759905,
+       "type": "commands"
+      },
+      {
+       "id": 1707197,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758607,
+       "finished": 1765759837,
+       "type": "plugin"
+      },
+      {
+       "id": 1707198,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758607,
+       "finished": 1765759929,
+       "type": "commands"
+      },
+      {
+       "id": 1707199,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758607,
+       "finished": 1765759882,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 488333,
+   "number": 1072,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1765758123,
+   "started": 1765758260,
+   "finished": 1765760490,
+   "commit": "e6d978558ee6453bd0e7e05e7afc42d78ed4c28c",
+   "branch": "main",
+   "ref": "refs/pull/528/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/528",
+   "workflows": [
+    {
+     "id": 592125,
+     "pid": 1,
+     "name": "build",
+     "state": "failure",
+     "error": "uuid=01KCFP5G1KGAAZF8MMX6T14VEP: exit code 1",
+     "started": 1765758260,
+     "finished": 1765760490,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707180,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758266,
+       "finished": 1765758435,
+       "type": "clone"
+      },
+      {
+       "id": 1707181,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758435,
+       "finished": 1765759023,
+       "type": "commands"
+      },
+      {
+       "id": 1707182,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765759023,
+       "finished": 1765760431,
+       "type": "commands"
+      },
+      {
+       "id": 1707183,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1707184,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 592126,
+     "pid": 2,
+     "name": "lint",
+     "state": "failure",
+     "error": "uuid=01KCFP5G1XPKAG42X5DYJ4SF35: exit code 1",
+     "started": 1765758262,
+     "finished": 1765759958,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1707185,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758267,
+       "finished": 1765758427,
+       "type": "clone"
+      },
+      {
+       "id": 1707186,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765758427,
+       "finished": 1765759499,
+       "type": "commands"
+      },
+      {
+       "id": 1707187,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758427,
+       "finished": 1765758892,
+       "type": "plugin"
+      },
+      {
+       "id": 1707188,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758427,
+       "finished": 1765758994,
+       "type": "commands"
+      },
+      {
+       "id": 1707189,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765758427,
+       "finished": 1765758763,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 481581,
+   "number": 1071,
+   "event": "push",
+   "status": "success",
+   "created": 1765240731,
+   "started": 1765240731,
+   "finished": 1765241059,
+   "commit": "cae3102be51c27e14634f9b9b0565655baf562a1",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/commit/cae3102be51c27e14634f9b9b0565655baf562a1",
+   "workflows": [
+    {
+     "id": 584716,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765240731,
+     "finished": 1765241059,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1689221,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240732,
+       "finished": 1765240737,
+       "type": "clone"
+      },
+      {
+       "id": 1689222,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240737,
+       "finished": 1765240824,
+       "type": "commands"
+      },
+      {
+       "id": 1689223,
+       "pid": 4,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240824,
+       "finished": 1765240916,
+       "type": "commands"
+      },
+      {
+       "id": 1689224,
+       "pid": 5,
+       "ppid": 1,
+       "name": "docker-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240824,
+       "finished": 1765241058,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 481574,
+   "number": 1070,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1765239537,
+   "started": 1765239538,
+   "finished": 1765240727,
+   "commit": "8c383ef4ab1fbe841078a781d773a3b4eb83fece",
+   "branch": "main",
+   "ref": "refs/pull/533/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/533",
+   "workflows": [
+    {
+     "id": 584711,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765239538,
+     "finished": 1765240727,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1689206,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239545,
+       "finished": 1765239615,
+       "type": "clone"
+      },
+      {
+       "id": 1689207,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239615,
+       "finished": 1765240055,
+       "type": "commands"
+      },
+      {
+       "id": 1689208,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240055,
+       "finished": 1765240543,
+       "type": "commands"
+      },
+      {
+       "id": 1689209,
+       "pid": 6,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240543,
+       "finished": 1765240725,
+       "type": "commands"
+      },
+      {
+       "id": 1689210,
+       "pid": 7,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765240543,
+       "finished": 1765240725,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 584712,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1765239538,
+     "finished": 1765240561,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1689211,
+       "pid": 8,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239554,
+       "finished": 1765239631,
+       "type": "clone"
+      },
+      {
+       "id": 1689212,
+       "pid": 9,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239631,
+       "finished": 1765240558,
+       "type": "commands"
+      },
+      {
+       "id": 1689213,
+       "pid": 10,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239631,
+       "finished": 1765239825,
+       "type": "plugin"
+      },
+      {
+       "id": 1689214,
+       "pid": 11,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239631,
+       "finished": 1765239895,
+       "type": "commands"
+      },
+      {
+       "id": 1689215,
+       "pid": 12,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239631,
+       "finished": 1765239988,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 481573,
+   "number": 1069,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1765239520,
+   "started": 1765239521,
+   "finished": 1765240725,
+   "commit": "ab0b66207f50de35baacf753ffe2d56f42b6e31d",
+   "branch": "main",
+   "ref": "refs/pull/532/head",
+   "forge_url": "https://codeberg.org/Codeberg/pages-server/pulls/532",
+   "workflows": [
+    {
+     "id": 584709,
+     "pid": 1,
+     "name": "build",
+     "state": "success",
+     "error": "",
+     "started": 1765239521,
+     "finished": 1765240725,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1689195,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239527,
+       "finished": 1765239566,
+       "type": "clone"
+      },
+      {
+       "id": 1689196,
+       "pid": 4,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239566,
+       "finished": 1765239951,
+       "type": "commands"
+      },
+      {
+       "id": 1689197,
+       "pid": 5,
+       "ppid": 1,
+       "name": "build",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239951,
+       "finished": 1765240543,
+       "type": "commands"
+      },
+      {
+       "id": 1689198,
+       "pid": 6,
+       "ppid": 1,
+       "name": "docker-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239951,
+       "finished": 1765240329,
+       "type": "plugin"
+      },
+      {
+       "id": 1689199,
+       "pid": 7,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765240543,
+       "finished": 1765240723,
+       "type": "commands"
+      },
+      {
+       "id": 1689200,
+       "pid": 8,
+       "ppid": 1,
+       "name": "integration-tests",
+       "state": "failure",
+       "error": "",
+       "exit_code": 1,
+       "started": 1765240543,
+       "finished": 1765240723,
+       "type": "commands"
+      }
+     ]
+    },
+    {
+     "id": 584710,
+     "pid": 2,
+     "name": "lint",
+     "state": "success",
+     "error": "",
+     "started": 1765239521,
+     "finished": 1765240560,
+     "agent_id": 33,
+     "platform": "",
+     "children": [
+      {
+       "id": 1689201,
+       "pid": 9,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239529,
+       "finished": 1765239568,
+       "type": "clone"
+      },
+      {
+       "id": 1689202,
+       "pid": 10,
+       "ppid": 2,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239568,
+       "finished": 1765240557,
+       "type": "commands"
+      },
+      {
+       "id": 1689203,
+       "pid": 11,
+       "ppid": 2,
+       "name": "editor-config",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239568,
+       "finished": 1765239728,
+       "type": "plugin"
+      },
+      {
+       "id": 1689204,
+       "pid": 12,
+       "ppid": 2,
+       "name": "yamllint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239568,
+       "finished": 1765239883,
+       "type": "commands"
+      },
+      {
+       "id": 1689205,
+       "pid": 13,
+       "ppid": 2,
+       "name": "prettier",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1765239568,
+       "finished": 1765239967,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

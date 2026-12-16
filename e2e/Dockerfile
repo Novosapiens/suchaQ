@@ -16,6 +16,8 @@ COPY e2e/e2e-unit /usr/local/bin/e2e-unit
 # git and plugin-git (for the clone step), suchak and the test step's script.
 FROM woodpeckerci/plugin-git:2.12.1 AS plugin-git
 FROM woodpeckerci/woodpecker-agent:v3.21.0-alpine AS agent-local
+# A test image: the newest git is what we want.
+# hadolint ignore=DL3018
 RUN apk add --no-cache git git-lfs
 COPY --from=plugin-git /bin/plugin-git /usr/local/bin/plugin-git
 COPY --from=build /out/suchak /usr/local/bin/suchak

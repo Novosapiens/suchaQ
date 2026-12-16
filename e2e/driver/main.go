@@ -165,7 +165,7 @@ func do(ctx context.Context, c *http.Client, method, u string, body any, auth au
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode/100 != 2 {
 		return fmt.Errorf("%s %s: HTTP %d: %s", method, u, resp.StatusCode, strings.TrimSpace(string(b)))
@@ -223,7 +223,7 @@ func get(ctx context.Context, c *http.Client, u string) (string, string, error) 
 	if err != nil {
 		return "", "", err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, _ := io.ReadAll(resp.Body)
 	return string(b), resp.Request.URL.String(), nil
 }
@@ -235,7 +235,7 @@ func postForm(ctx context.Context, c *http.Client, u string, form url.Values) (s
 	if err != nil {
 		return "", "", err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode/100 != 2 {
 		return "", "", fmt.Errorf("POST %s: HTTP %d", u, resp.StatusCode)

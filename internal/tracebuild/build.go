@@ -41,7 +41,29 @@ type Input struct {
 type StepSpan struct {
 	Workflow string
 	Step     *woodpecker.Step
-	SpanID   ids.SpanID
+	// Part names the step in the id scheme: "step <name>" or "service <name>".
+	Part   string
+	SpanID ids.SpanID
+}
+
+// parts names each step of a workflow in the id scheme. A service has its own
+// text, since it may share a name with a step; any other repeated name gets
+// " #<pid>".
+func parts(steps []*woodpecker.Step) map[*woodpecker.Step]string {
+	out := make(map[*woodpecker.Step]string, len(steps))
+	used := map[string]bool{}
+	for _, s := range steps {
+		part := "step " + s.Name
+		if s.Type == "service" {
+			part = "service " + s.Name
+		}
+		if used[part] {
+			part = fmt.Sprintf("%s #%d", part, s.PID)
+		}
+		used[part] = true
+		out[s] = part
+	}
+	return out
 }
 
 // Output is a whole trace.
@@ -60,7 +82,7 @@ func secs(s int64) time.Time { return time.Unix(s, 0) }
 // ran reports whether a workflow or step in this state ran and ended.
 func ran(state string, started int64) bool {
 	switch state {
-	case woodpecker.StatusSuccess, woodpecker.StatusFailure, woodpecker.StatusKilled, woodpecker.StatusError:
+	case woodpecker.StatusSuccess, woodpecker.StatusFailure, woodpecker.StatusKilled, woodpecker.StatusCanceled, woodpecker.StatusError:
 		return started > 0
 	}
 	return false
@@ -71,7 +93,7 @@ func Result(state string, exitCode int, errText string) string {
 	switch state {
 	case woodpecker.StatusSuccess:
 		return ResultSuccess
-	case woodpecker.StatusKilled:
+	case woodpecker.StatusKilled, woodpecker.StatusCanceled:
 		return ResultCancellation
 	case woodpecker.StatusError:
 		return ResultError
@@ -215,6 +237,7 @@ func Build(in Input) Output {
 			Error: isErr, Message: msg,
 		})
 
+		names := parts(w.Children)
 		for _, s := range w.Children {
 			if !ran(s.State, s.Started) {
 				out.Left = append(out.Left, fmt.Sprintf("step %s/%s: %s", w.Name, s.Name, s.State))
@@ -233,7 +256,7 @@ func Build(in Input) Output {
 			if worker != "" {
 				attrs = append(attrs, otlp.String("cicd.worker.name", worker))
 			}
-			sSpan := key.Step(w.Name, s.Name)
+			sSpan := key.Part(w.Name, names[s])
 			isErr, msg := status(sResult, s.Error)
 			out.Spans = append(out.Spans, otlp.Span{
 				TraceID: trace, SpanID: sSpan, ParentID: wSpan,
@@ -242,7 +265,7 @@ func Build(in Input) Output {
 				Attrs: attrs,
 				Error: isErr, Message: msg,
 			})
-			out.Steps = append(out.Steps, StepSpan{Workflow: w.Name, Step: s, SpanID: sSpan})
+			out.Steps = append(out.Steps, StepSpan{Workflow: w.Name, Step: s, Part: names[s], SpanID: sSpan})
 		}
 	}
 

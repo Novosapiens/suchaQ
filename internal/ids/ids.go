@@ -11,7 +11,13 @@
 //	workflow   = sha256(key + " workflow <workflow>")[0:16]
 //	queued     = sha256(key + " workflow <workflow> queued")[0:16]
 //	step       = sha256(key + " workflow <workflow> step <step>")[0:16]
+//	service    = sha256(key + " workflow <workflow> service <service>")[0:16]
 //	log span   = sha256(key + " workflow <workflow> step <step> log <name>")[0:16]
+//
+// A service may share its name with a step, so services have their own text.
+// If two steps of one workflow still share a name and type, the later ones
+// (by pid) add " #<pid>" to the name. A log span in a service's log uses
+// "service <service>" in place of "step <step>".
 //
 // The [0:n] ranges count hex characters.
 package ids
@@ -74,13 +80,19 @@ func (k Key) Workflow(workflow string) SpanID { return k.span(" workflow " + wor
 func (k Key) Queued(workflow string) SpanID { return k.span(" workflow " + workflow + " queued") }
 
 // Step is a step's span id.
-func (k Key) Step(workflow, step string) SpanID {
-	return k.span(" workflow " + workflow + " step " + step)
+func (k Key) Step(workflow, step string) SpanID { return k.Part(workflow, "step "+step) }
+
+// Service is a service's span id.
+func (k Key) Service(workflow, service string) SpanID {
+	return k.Part(workflow, "service "+service)
 }
 
-// LogSpan is the id of a span read from a step's log.
-func (k Key) LogSpan(workflow, step, name string) SpanID {
-	return k.span(" workflow " + workflow + " step " + step + " log " + name)
+// Part is the span id of a workflow's part: "step <name>" or "service <name>".
+func (k Key) Part(workflow, part string) SpanID { return k.span(" workflow " + workflow + " " + part) }
+
+// LogSpan is the id of a span read from the log of a workflow's part.
+func (k Key) LogSpan(workflow, part, name string) SpanID {
+	return k.span(" workflow " + workflow + " " + part + " log " + name)
 }
 
 // Traceparent formats a W3C traceparent header value, sampled.

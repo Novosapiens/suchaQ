@@ -1,0 +1,4556 @@
+{
+ "server": "https://ci.woodpecker-ci.org",
+ "recorded": "2026-12-16",
+ "repo": {
+  "id": 5586,
+  "owner": "woodpecker-ci",
+  "name": "plugin-git",
+  "full_name": "woodpecker-ci/plugin-git",
+  "forge_url": "https://github.com/woodpecker-ci/plugin-git"
+ },
+ "pipelines": [
+  {
+   "id": 102415,
+   "number": 1802,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797220230,
+   "started": 1797220232,
+   "finished": 1797220319,
+   "commit": "b685cc10c1c2847fac3f273d77e2ab322853cce7",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 233503,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797220232,
+     "finished": 1797220319,
+     "agent_id": 16527,
+     "platform": "",
+     "children": [
+      {
+       "id": 1074496,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220232,
+       "finished": 1797220235,
+       "type": "clone"
+      },
+      {
+       "id": 1074497,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220235,
+       "finished": 1797220235,
+       "type": "commands"
+      },
+      {
+       "id": 1074498,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220235,
+       "finished": 1797220256,
+       "type": "commands"
+      },
+      {
+       "id": 1074499,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220235,
+       "finished": 1797220278,
+       "type": "commands"
+      },
+      {
+       "id": 1074500,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220278,
+       "finished": 1797220319,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102413,
+   "number": 1801,
+   "event": "push",
+   "status": "success",
+   "created": 1797220209,
+   "started": 1797220213,
+   "finished": 1797220352,
+   "commit": "59dcd269724e8006c1c8a4c0161c09c22fba14be",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/59dcd269724e8006c1c8a4c0161c09c22fba14be",
+   "workflows": [
+    {
+     "id": 233501,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1797220213,
+     "finished": 1797220229,
+     "agent_id": 16527,
+     "platform": "",
+     "children": [
+      {
+       "id": 1074491,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220213,
+       "finished": 1797220215,
+       "type": "clone"
+      },
+      {
+       "id": 1074492,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220215,
+       "finished": 1797220229,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 233502,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797220213,
+     "finished": 1797220352,
+     "agent_id": 16527,
+     "platform": "",
+     "children": [
+      {
+       "id": 1074493,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220213,
+       "finished": 1797220215,
+       "type": "clone"
+      },
+      {
+       "id": 1074494,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220215,
+       "finished": 1797220216,
+       "type": "commands"
+      },
+      {
+       "id": 1074495,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220216,
+       "finished": 1797220351,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102410,
+   "number": 1800,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797220114,
+   "started": 1797220116,
+   "finished": 1797220203,
+   "commit": "a7cc0a0e32f4a342252e20d843a6271f7eb2fd9d",
+   "branch": "main",
+   "ref": "refs/pull/424/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/424",
+   "workflows": [
+    {
+     "id": 233500,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797220116,
+     "finished": 1797220203,
+     "agent_id": 16527,
+     "platform": "",
+     "children": [
+      {
+       "id": 1074486,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220117,
+       "finished": 1797220119,
+       "type": "clone"
+      },
+      {
+       "id": 1074487,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220119,
+       "finished": 1797220123,
+       "type": "commands"
+      },
+      {
+       "id": 1074488,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220123,
+       "finished": 1797220147,
+       "type": "commands"
+      },
+      {
+       "id": 1074489,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220123,
+       "finished": 1797220167,
+       "type": "commands"
+      },
+      {
+       "id": 1074490,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220167,
+       "finished": 1797220203,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102409,
+   "number": 1799,
+   "event": "push",
+   "status": "success",
+   "created": 1797220112,
+   "started": 1797220114,
+   "finished": 1797220203,
+   "commit": "a7cc0a0e32f4a342252e20d843a6271f7eb2fd9d",
+   "branch": "renovate/golang-deps-non-major",
+   "ref": "refs/heads/renovate/golang-deps-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/a7cc0a0e32f4a342252e20d843a6271f7eb2fd9d",
+   "workflows": [
+    {
+     "id": 233499,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797220114,
+     "finished": 1797220203,
+     "agent_id": 16527,
+     "platform": "",
+     "children": [
+      {
+       "id": 1074481,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220114,
+       "finished": 1797220116,
+       "type": "clone"
+      },
+      {
+       "id": 1074482,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220116,
+       "finished": 1797220123,
+       "type": "commands"
+      },
+      {
+       "id": 1074483,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220123,
+       "finished": 1797220147,
+       "type": "commands"
+      },
+      {
+       "id": 1074484,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220123,
+       "finished": 1797220167,
+       "type": "commands"
+      },
+      {
+       "id": 1074485,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797220167,
+       "finished": 1797220201,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102325,
+   "number": 1798,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797128813,
+   "started": 1797128815,
+   "finished": 1797128943,
+   "commit": "fb112711db70bed46ee9f59e8434f71a2cfefbaa",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 233317,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797128815,
+     "finished": 1797128943,
+     "agent_id": 16518,
+     "platform": "",
+     "children": [
+      {
+       "id": 1073761,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128815,
+       "finished": 1797128818,
+       "type": "clone"
+      },
+      {
+       "id": 1073762,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128818,
+       "finished": 1797128818,
+       "type": "commands"
+      },
+      {
+       "id": 1073763,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128819,
+       "finished": 1797128848,
+       "type": "commands"
+      },
+      {
+       "id": 1073764,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128819,
+       "finished": 1797128876,
+       "type": "commands"
+      },
+      {
+       "id": 1073765,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128876,
+       "finished": 1797128943,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102322,
+   "number": 1797,
+   "event": "push",
+   "status": "success",
+   "created": 1797128790,
+   "started": 1797128793,
+   "finished": 1797128980,
+   "commit": "3cab1d9ff213c39787872f5db9a41907eea9470b",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/3cab1d9ff213c39787872f5db9a41907eea9470b",
+   "workflows": [
+    {
+     "id": 233315,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1797128793,
+     "finished": 1797128808,
+     "agent_id": 16518,
+     "platform": "",
+     "children": [
+      {
+       "id": 1073756,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128794,
+       "finished": 1797128796,
+       "type": "clone"
+      },
+      {
+       "id": 1073757,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128796,
+       "finished": 1797128808,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 233316,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797128793,
+     "finished": 1797128980,
+     "agent_id": 16518,
+     "platform": "",
+     "children": [
+      {
+       "id": 1073758,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128794,
+       "finished": 1797128795,
+       "type": "clone"
+      },
+      {
+       "id": 1073759,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128795,
+       "finished": 1797128797,
+       "type": "commands"
+      },
+      {
+       "id": 1073760,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128797,
+       "finished": 1797128980,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102320,
+   "number": 1796,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797128686,
+   "started": 1797128688,
+   "finished": 1797128783,
+   "commit": "081cfb4e20fa6bc43e2c1216155b07dad41173e5",
+   "branch": "main",
+   "ref": "refs/pull/423/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/423",
+   "workflows": [
+    {
+     "id": 233314,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797128688,
+     "finished": 1797128783,
+     "agent_id": 16518,
+     "platform": "",
+     "children": [
+      {
+       "id": 1073751,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128688,
+       "finished": 1797128690,
+       "type": "clone"
+      },
+      {
+       "id": 1073752,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128690,
+       "finished": 1797128695,
+       "type": "commands"
+      },
+      {
+       "id": 1073753,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128695,
+       "finished": 1797128724,
+       "type": "commands"
+      },
+      {
+       "id": 1073754,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128695,
+       "finished": 1797128744,
+       "type": "commands"
+      },
+      {
+       "id": 1073755,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128745,
+       "finished": 1797128783,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102319,
+   "number": 1795,
+   "event": "push",
+   "status": "success",
+   "created": 1797128683,
+   "started": 1797128685,
+   "finished": 1797128783,
+   "commit": "081cfb4e20fa6bc43e2c1216155b07dad41173e5",
+   "branch": "renovate/golang-deps-non-major",
+   "ref": "refs/heads/renovate/golang-deps-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/081cfb4e20fa6bc43e2c1216155b07dad41173e5",
+   "workflows": [
+    {
+     "id": 233313,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797128685,
+     "finished": 1797128783,
+     "agent_id": 16518,
+     "platform": "",
+     "children": [
+      {
+       "id": 1073746,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128685,
+       "finished": 1797128687,
+       "type": "clone"
+      },
+      {
+       "id": 1073747,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128687,
+       "finished": 1797128693,
+       "type": "commands"
+      },
+      {
+       "id": 1073748,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128693,
+       "finished": 1797128722,
+       "type": "commands"
+      },
+      {
+       "id": 1073749,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128693,
+       "finished": 1797128743,
+       "type": "commands"
+      },
+      {
+       "id": 1073750,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797128743,
+       "finished": 1797128781,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102139,
+   "number": 1794,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797055770,
+   "started": 1797056015,
+   "finished": 1797056105,
+   "commit": "9043169c69f8a79346ac37a437b746deea334df8",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 233020,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797056015,
+     "finished": 1797056105,
+     "agent_id": 16512,
+     "platform": "",
+     "children": [
+      {
+       "id": 1072472,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797056016,
+       "finished": 1797056018,
+       "type": "clone"
+      },
+      {
+       "id": 1072473,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797056018,
+       "finished": 1797056019,
+       "type": "commands"
+      },
+      {
+       "id": 1072474,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797056019,
+       "finished": 1797056043,
+       "type": "commands"
+      },
+      {
+       "id": 1072475,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797056019,
+       "finished": 1797056065,
+       "type": "commands"
+      },
+      {
+       "id": 1072476,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797056065,
+       "finished": 1797056105,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102131,
+   "number": 1793,
+   "event": "push",
+   "status": "success",
+   "created": 1797055738,
+   "started": 1797055753,
+   "finished": 1797055943,
+   "commit": "f337b69dbe41acb7e574ebcf2a1426be3b512789",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/f337b69dbe41acb7e574ebcf2a1426be3b512789",
+   "workflows": [
+    {
+     "id": 233012,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1797055753,
+     "finished": 1797055769,
+     "agent_id": 16512,
+     "platform": "",
+     "children": [
+      {
+       "id": 1072447,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055753,
+       "finished": 1797055756,
+       "type": "clone"
+      },
+      {
+       "id": 1072448,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055756,
+       "finished": 1797055769,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 233013,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797055763,
+     "finished": 1797055943,
+     "agent_id": 16512,
+     "platform": "",
+     "children": [
+      {
+       "id": 1072449,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055763,
+       "finished": 1797055765,
+       "type": "clone"
+      },
+      {
+       "id": 1072450,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055765,
+       "finished": 1797055766,
+       "type": "commands"
+      },
+      {
+       "id": 1072451,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055766,
+       "finished": 1797055943,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102119,
+   "number": 1792,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797055643,
+   "started": 1797055644,
+   "finished": 1797055732,
+   "commit": "2498e387b7b52447c376940b051c1f446a3fdba3",
+   "branch": "main",
+   "ref": "refs/pull/422/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/422",
+   "workflows": [
+    {
+     "id": 233005,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797055644,
+     "finished": 1797055732,
+     "agent_id": 16512,
+     "platform": "",
+     "children": [
+      {
+       "id": 1072422,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055645,
+       "finished": 1797055647,
+       "type": "clone"
+      },
+      {
+       "id": 1072423,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055647,
+       "finished": 1797055649,
+       "type": "commands"
+      },
+      {
+       "id": 1072424,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055649,
+       "finished": 1797055674,
+       "type": "commands"
+      },
+      {
+       "id": 1072425,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055649,
+       "finished": 1797055694,
+       "type": "commands"
+      },
+      {
+       "id": 1072426,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055694,
+       "finished": 1797055730,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 102118,
+   "number": 1791,
+   "event": "push",
+   "status": "success",
+   "created": 1797055639,
+   "started": 1797055640,
+   "finished": 1797055732,
+   "commit": "2498e387b7b52447c376940b051c1f446a3fdba3",
+   "branch": "renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "ref": "refs/heads/renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/2498e387b7b52447c376940b051c1f446a3fdba3",
+   "workflows": [
+    {
+     "id": 233004,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797055640,
+     "finished": 1797055732,
+     "agent_id": 16512,
+     "platform": "",
+     "children": [
+      {
+       "id": 1072417,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055641,
+       "finished": 1797055643,
+       "type": "clone"
+      },
+      {
+       "id": 1072418,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055643,
+       "finished": 1797055648,
+       "type": "commands"
+      },
+      {
+       "id": 1072419,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055648,
+       "finished": 1797055674,
+       "type": "commands"
+      },
+      {
+       "id": 1072420,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055648,
+       "finished": 1797055694,
+       "type": "commands"
+      },
+      {
+       "id": 1072421,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797055694,
+       "finished": 1797055732,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101922,
+   "number": 1790,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797035732,
+   "started": 1797035734,
+   "finished": 1797035813,
+   "commit": "e5b3e47b553bb92098cc719cdc7d78b96ea39e8f",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 232809,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035734,
+     "finished": 1797035813,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071679,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035734,
+       "finished": 1797035736,
+       "type": "clone"
+      },
+      {
+       "id": 1071680,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035736,
+       "finished": 1797035737,
+       "type": "commands"
+      },
+      {
+       "id": 1071681,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035737,
+       "finished": 1797035755,
+       "type": "commands"
+      },
+      {
+       "id": 1071682,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035737,
+       "finished": 1797035775,
+       "type": "commands"
+      },
+      {
+       "id": 1071683,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035776,
+       "finished": 1797035812,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101919,
+   "number": 1789,
+   "event": "push",
+   "status": "success",
+   "created": 1797035710,
+   "started": 1797035713,
+   "finished": 1797035845,
+   "commit": "b178855e49cca5a7016e5c3efa0c83bb0bb809f3",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/b178855e49cca5a7016e5c3efa0c83bb0bb809f3",
+   "workflows": [
+    {
+     "id": 232807,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1797035713,
+     "finished": 1797035730,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071674,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035715,
+       "finished": 1797035717,
+       "type": "clone"
+      },
+      {
+       "id": 1071675,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035717,
+       "finished": 1797035730,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 232808,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035713,
+     "finished": 1797035845,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071676,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035715,
+       "finished": 1797035717,
+       "type": "clone"
+      },
+      {
+       "id": 1071677,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035717,
+       "finished": 1797035718,
+       "type": "commands"
+      },
+      {
+       "id": 1071678,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035718,
+       "finished": 1797035845,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101917,
+   "number": 1787,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797035609,
+   "started": 1797035610,
+   "finished": 1797035704,
+   "commit": "d729fc8ef61e1e9fcd41cd486f68fac0d7930c59",
+   "branch": "main",
+   "ref": "refs/pull/421/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/421",
+   "workflows": [
+    {
+     "id": 232806,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035610,
+     "finished": 1797035704,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071669,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035611,
+       "finished": 1797035613,
+       "type": "clone"
+      },
+      {
+       "id": 1071670,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035613,
+       "finished": 1797035614,
+       "type": "commands"
+      },
+      {
+       "id": 1071671,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035614,
+       "finished": 1797035645,
+       "type": "commands"
+      },
+      {
+       "id": 1071672,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035614,
+       "finished": 1797035666,
+       "type": "commands"
+      },
+      {
+       "id": 1071673,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035666,
+       "finished": 1797035704,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101916,
+   "number": 1786,
+   "event": "push",
+   "status": "success",
+   "created": 1797035607,
+   "started": 1797035609,
+   "finished": 1797035699,
+   "commit": "d729fc8ef61e1e9fcd41cd486f68fac0d7930c59",
+   "branch": "renovate/pre-commit-non-major",
+   "ref": "refs/heads/renovate/pre-commit-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/d729fc8ef61e1e9fcd41cd486f68fac0d7930c59",
+   "workflows": [
+    {
+     "id": 232805,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035609,
+     "finished": 1797035699,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071664,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035609,
+       "finished": 1797035612,
+       "type": "clone"
+      },
+      {
+       "id": 1071665,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035612,
+       "finished": 1797035613,
+       "type": "commands"
+      },
+      {
+       "id": 1071666,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035613,
+       "finished": 1797035644,
+       "type": "commands"
+      },
+      {
+       "id": 1071667,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035613,
+       "finished": 1797035665,
+       "type": "commands"
+      },
+      {
+       "id": 1071668,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035666,
+       "finished": 1797035699,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101914,
+   "number": 1785,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797035575,
+   "started": 1797035577,
+   "finished": 1797035668,
+   "commit": "1895cfe240784b7c1c513594801e88d8225bca2b",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 232804,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035577,
+     "finished": 1797035668,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071659,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035577,
+       "finished": 1797035579,
+       "type": "clone"
+      },
+      {
+       "id": 1071660,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035580,
+       "finished": 1797035580,
+       "type": "commands"
+      },
+      {
+       "id": 1071661,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035580,
+       "finished": 1797035603,
+       "type": "commands"
+      },
+      {
+       "id": 1071662,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035580,
+       "finished": 1797035626,
+       "type": "commands"
+      },
+      {
+       "id": 1071663,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035626,
+       "finished": 1797035668,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101912,
+   "number": 1784,
+   "event": "push",
+   "status": "killed",
+   "created": 1797035550,
+   "started": 1797035553,
+   "finished": 1797035715,
+   "commit": "1b918a7da031587fb0bfc6144be3df3252029705",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/1b918a7da031587fb0bfc6144be3df3252029705",
+   "workflows": [
+    {
+     "id": 232802,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1797035553,
+     "finished": 1797035574,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071654,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035553,
+       "finished": 1797035555,
+       "type": "clone"
+      },
+      {
+       "id": 1071655,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035555,
+       "finished": 1797035574,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 232803,
+     "pid": 2,
+     "name": "test-release",
+     "state": "killed",
+     "error": "",
+     "started": 1797035553,
+     "finished": 1797035715,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071656,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035553,
+       "finished": 1797035556,
+       "type": "clone"
+      },
+      {
+       "id": 1071657,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035556,
+       "finished": 1797035556,
+       "type": "commands"
+      },
+      {
+       "id": 1071658,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "killed",
+       "error": "Canceled",
+       "exit_code": 0,
+       "started": 1797035556,
+       "finished": 1797035715,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101909,
+   "number": 1782,
+   "event": "pull_request",
+   "status": "failure",
+   "created": 1797035431,
+   "started": 1797035433,
+   "finished": 1797035498,
+   "commit": "49a29afc8c03568113d60f4626e10d70847458d4",
+   "branch": "main",
+   "ref": "refs/pull/421/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/421",
+   "workflows": [
+    {
+     "id": 232801,
+     "pid": 1,
+     "name": "test-release",
+     "state": "failure",
+     "error": "",
+     "started": 1797035433,
+     "finished": 1797035498,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071649,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035433,
+       "finished": 1797035435,
+       "type": "clone"
+      },
+      {
+       "id": 1071650,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035436,
+       "finished": 1797035437,
+       "type": "commands"
+      },
+      {
+       "id": 1071651,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035437,
+       "finished": 1797035478,
+       "type": "commands"
+      },
+      {
+       "id": 1071652,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "failure",
+       "error": "",
+       "exit_code": 2,
+       "started": 1797035437,
+       "finished": 1797035498,
+       "type": "commands"
+      },
+      {
+       "id": 1071653,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101906,
+   "number": 1779,
+   "event": "push",
+   "status": "failure",
+   "created": 1797035428,
+   "started": 1797035431,
+   "finished": 1797035498,
+   "commit": "49a29afc8c03568113d60f4626e10d70847458d4",
+   "branch": "renovate/pre-commit-non-major",
+   "ref": "refs/heads/renovate/pre-commit-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/49a29afc8c03568113d60f4626e10d70847458d4",
+   "workflows": [
+    {
+     "id": 232800,
+     "pid": 1,
+     "name": "test-release",
+     "state": "failure",
+     "error": "",
+     "started": 1797035431,
+     "finished": 1797035498,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071644,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035431,
+       "finished": 1797035434,
+       "type": "clone"
+      },
+      {
+       "id": 1071645,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035434,
+       "finished": 1797035436,
+       "type": "commands"
+      },
+      {
+       "id": 1071646,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035436,
+       "finished": 1797035478,
+       "type": "commands"
+      },
+      {
+       "id": 1071647,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "failure",
+       "error": "",
+       "exit_code": 2,
+       "started": 1797035436,
+       "finished": 1797035498,
+       "type": "commands"
+      },
+      {
+       "id": 1071648,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "skipped",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101904,
+   "number": 1778,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1797035423,
+   "started": 1797035424,
+   "finished": 1797035543,
+   "commit": "93e7405ca52a2b50a45327b88f46016d534f8755",
+   "branch": "main",
+   "ref": "refs/pull/420/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/420",
+   "workflows": [
+    {
+     "id": 232799,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035424,
+     "finished": 1797035543,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071639,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035425,
+       "finished": 1797035427,
+       "type": "clone"
+      },
+      {
+       "id": 1071640,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035427,
+       "finished": 1797035433,
+       "type": "commands"
+      },
+      {
+       "id": 1071641,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035433,
+       "finished": 1797035474,
+       "type": "commands"
+      },
+      {
+       "id": 1071642,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035433,
+       "finished": 1797035497,
+       "type": "commands"
+      },
+      {
+       "id": 1071643,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035497,
+       "finished": 1797035541,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101903,
+   "number": 1777,
+   "event": "push",
+   "status": "success",
+   "created": 1797035421,
+   "started": 1797035423,
+   "finished": 1797035543,
+   "commit": "93e7405ca52a2b50a45327b88f46016d534f8755",
+   "branch": "renovate/docker.io-freebsd-freebsd-runtime-15.x",
+   "ref": "refs/heads/renovate/docker.io-freebsd-freebsd-runtime-15.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/93e7405ca52a2b50a45327b88f46016d534f8755",
+   "workflows": [
+    {
+     "id": 232798,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1797035423,
+     "finished": 1797035543,
+     "agent_id": 16510,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071634,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035423,
+       "finished": 1797035425,
+       "type": "clone"
+      },
+      {
+       "id": 1071635,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035425,
+       "finished": 1797035434,
+       "type": "commands"
+      },
+      {
+       "id": 1071636,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035434,
+       "finished": 1797035475,
+       "type": "commands"
+      },
+      {
+       "id": 1071637,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035434,
+       "finished": 1797035497,
+       "type": "commands"
+      },
+      {
+       "id": 1071638,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1797035497,
+       "finished": 1797035543,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101856,
+   "number": 1776,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796959250,
+   "started": 1796959251,
+   "finished": 1796959324,
+   "commit": "cb292975e9a95239423dd225e4117592fd57454f",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 232702,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796959251,
+     "finished": 1796959324,
+     "agent_id": 16505,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071242,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959252,
+       "finished": 1796959254,
+       "type": "clone"
+      },
+      {
+       "id": 1071243,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959254,
+       "finished": 1796959255,
+       "type": "commands"
+      },
+      {
+       "id": 1071244,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959255,
+       "finished": 1796959274,
+       "type": "commands"
+      },
+      {
+       "id": 1071245,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959255,
+       "finished": 1796959294,
+       "type": "commands"
+      },
+      {
+       "id": 1071246,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959294,
+       "finished": 1796959323,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101854,
+   "number": 1775,
+   "event": "push",
+   "status": "success",
+   "created": 1796959228,
+   "started": 1796959230,
+   "finished": 1796959352,
+   "commit": "d1ca72473af4e4b9d91229bb2d24a40d7124c61d",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/d1ca72473af4e4b9d91229bb2d24a40d7124c61d",
+   "workflows": [
+    {
+     "id": 232700,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1796959230,
+     "finished": 1796959248,
+     "agent_id": 16505,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071237,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959231,
+       "finished": 1796959233,
+       "type": "clone"
+      },
+      {
+       "id": 1071238,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959233,
+       "finished": 1796959248,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 232701,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796959230,
+     "finished": 1796959352,
+     "agent_id": 16505,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071239,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959231,
+       "finished": 1796959233,
+       "type": "clone"
+      },
+      {
+       "id": 1071240,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959233,
+       "finished": 1796959234,
+       "type": "commands"
+      },
+      {
+       "id": 1071241,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959234,
+       "finished": 1796959352,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101852,
+   "number": 1773,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796959074,
+   "started": 1796959130,
+   "finished": 1796959222,
+   "commit": "22e6deaeb37d6b4c2fa18eff81261c0466951637",
+   "branch": "main",
+   "ref": "refs/pull/419/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/419",
+   "workflows": [
+    {
+     "id": 232699,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796959130,
+     "finished": 1796959222,
+     "agent_id": 16505,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071232,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959131,
+       "finished": 1796959134,
+       "type": "clone"
+      },
+      {
+       "id": 1071233,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959134,
+       "finished": 1796959140,
+       "type": "commands"
+      },
+      {
+       "id": 1071234,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959140,
+       "finished": 1796959164,
+       "type": "commands"
+      },
+      {
+       "id": 1071235,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959140,
+       "finished": 1796959181,
+       "type": "commands"
+      },
+      {
+       "id": 1071236,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959181,
+       "finished": 1796959220,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101850,
+   "number": 1771,
+   "event": "push",
+   "status": "success",
+   "created": 1796959070,
+   "started": 1796959130,
+   "finished": 1796959222,
+   "commit": "22e6deaeb37d6b4c2fa18eff81261c0466951637",
+   "branch": "renovate/golang-deps-non-major",
+   "ref": "refs/heads/renovate/golang-deps-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/22e6deaeb37d6b4c2fa18eff81261c0466951637",
+   "workflows": [
+    {
+     "id": 232698,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796959130,
+     "finished": 1796959222,
+     "agent_id": 16505,
+     "platform": "",
+     "children": [
+      {
+       "id": 1071227,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959131,
+       "finished": 1796959134,
+       "type": "clone"
+      },
+      {
+       "id": 1071228,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959134,
+       "finished": 1796959140,
+       "type": "commands"
+      },
+      {
+       "id": 1071229,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959140,
+       "finished": 1796959164,
+       "type": "commands"
+      },
+      {
+       "id": 1071230,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959140,
+       "finished": 1796959182,
+       "type": "commands"
+      },
+      {
+       "id": 1071231,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796959182,
+       "finished": 1796959221,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101381,
+   "number": 1770,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796508163,
+   "started": 1796508166,
+   "finished": 1796508248,
+   "commit": "dd230bc6256d1f2189f722acad90be66f1a74ed7",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 231912,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796508166,
+     "finished": 1796508248,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067548,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508167,
+       "finished": 1796508169,
+       "type": "clone"
+      },
+      {
+       "id": 1067549,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508169,
+       "finished": 1796508170,
+       "type": "commands"
+      },
+      {
+       "id": 1067550,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508170,
+       "finished": 1796508191,
+       "type": "commands"
+      },
+      {
+       "id": 1067551,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508170,
+       "finished": 1796508211,
+       "type": "commands"
+      },
+      {
+       "id": 1067552,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508211,
+       "finished": 1796508248,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101379,
+   "number": 1769,
+   "event": "push",
+   "status": "success",
+   "created": 1796508137,
+   "started": 1796508140,
+   "finished": 1796508274,
+   "commit": "e076f1206b1d0d1b42aef03d54b2b6f9da1d23dd",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/e076f1206b1d0d1b42aef03d54b2b6f9da1d23dd",
+   "workflows": [
+    {
+     "id": 231910,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1796508140,
+     "finished": 1796508162,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067543,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508142,
+       "finished": 1796508144,
+       "type": "clone"
+      },
+      {
+       "id": 1067544,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508144,
+       "finished": 1796508162,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 231911,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796508140,
+     "finished": 1796508274,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067545,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508142,
+       "finished": 1796508144,
+       "type": "clone"
+      },
+      {
+       "id": 1067546,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508144,
+       "finished": 1796508146,
+       "type": "commands"
+      },
+      {
+       "id": 1067547,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508146,
+       "finished": 1796508274,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101377,
+   "number": 1767,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796508030,
+   "started": 1796508032,
+   "finished": 1796508128,
+   "commit": "f19f8f8f4feea6254b2c8679ed2472621f8ff823",
+   "branch": "main",
+   "ref": "refs/pull/417/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/417",
+   "workflows": [
+    {
+     "id": 231909,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796508032,
+     "finished": 1796508128,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067538,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508033,
+       "finished": 1796508035,
+       "type": "clone"
+      },
+      {
+       "id": 1067539,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508035,
+       "finished": 1796508036,
+       "type": "commands"
+      },
+      {
+       "id": 1067540,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508036,
+       "finished": 1796508067,
+       "type": "commands"
+      },
+      {
+       "id": 1067541,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508036,
+       "finished": 1796508088,
+       "type": "commands"
+      },
+      {
+       "id": 1067542,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508088,
+       "finished": 1796508128,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101376,
+   "number": 1766,
+   "event": "push",
+   "status": "success",
+   "created": 1796508028,
+   "started": 1796508030,
+   "finished": 1796508128,
+   "commit": "f19f8f8f4feea6254b2c8679ed2472621f8ff823",
+   "branch": "renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "ref": "refs/heads/renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/f19f8f8f4feea6254b2c8679ed2472621f8ff823",
+   "workflows": [
+    {
+     "id": 231908,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796508030,
+     "finished": 1796508128,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067533,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508031,
+       "finished": 1796508033,
+       "type": "clone"
+      },
+      {
+       "id": 1067534,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508033,
+       "finished": 1796508034,
+       "type": "commands"
+      },
+      {
+       "id": 1067535,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508034,
+       "finished": 1796508064,
+       "type": "commands"
+      },
+      {
+       "id": 1067536,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508034,
+       "finished": 1796508086,
+       "type": "commands"
+      },
+      {
+       "id": 1067537,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508087,
+       "finished": 1796508127,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101374,
+   "number": 1765,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796508009,
+   "started": 1796508011,
+   "finished": 1796508099,
+   "commit": "6a42f150c9252888ff26bd75a74f285392b25d8f",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 231907,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796508011,
+     "finished": 1796508099,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067528,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508012,
+       "finished": 1796508014,
+       "type": "clone"
+      },
+      {
+       "id": 1067529,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508014,
+       "finished": 1796508015,
+       "type": "commands"
+      },
+      {
+       "id": 1067530,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508015,
+       "finished": 1796508032,
+       "type": "commands"
+      },
+      {
+       "id": 1067531,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508015,
+       "finished": 1796508059,
+       "type": "commands"
+      },
+      {
+       "id": 1067532,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796508059,
+       "finished": 1796508099,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101372,
+   "number": 1764,
+   "event": "push",
+   "status": "killed",
+   "created": 1796507984,
+   "started": 1796507987,
+   "finished": 1796508142,
+   "commit": "6f1798ef12c31de2b1380978762dee9f0f8a1759",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/6f1798ef12c31de2b1380978762dee9f0f8a1759",
+   "workflows": [
+    {
+     "id": 231905,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1796507987,
+     "finished": 1796508008,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067523,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507988,
+       "finished": 1796507990,
+       "type": "clone"
+      },
+      {
+       "id": 1067524,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507990,
+       "finished": 1796508007,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 231906,
+     "pid": 2,
+     "name": "test-release",
+     "state": "killed",
+     "error": "",
+     "started": 1796507987,
+     "finished": 1796508142,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067525,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507988,
+       "finished": 1796507990,
+       "type": "clone"
+      },
+      {
+       "id": 1067526,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507990,
+       "finished": 1796507991,
+       "type": "commands"
+      },
+      {
+       "id": 1067527,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "killed",
+       "error": "Canceled",
+       "exit_code": 0,
+       "started": 1796507991,
+       "finished": 1796508142,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101370,
+   "number": 1762,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796507790,
+   "started": 1796507841,
+   "finished": 1796507979,
+   "commit": "da518609db387c83e598bc69fbc10d1606281948",
+   "branch": "main",
+   "ref": "refs/pull/418/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/418",
+   "workflows": [
+    {
+     "id": 231904,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796507841,
+     "finished": 1796507979,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067518,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507842,
+       "finished": 1796507846,
+       "type": "clone"
+      },
+      {
+       "id": 1067519,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507846,
+       "finished": 1796507854,
+       "type": "commands"
+      },
+      {
+       "id": 1067520,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507897,
+       "type": "commands"
+      },
+      {
+       "id": 1067521,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507918,
+       "type": "commands"
+      },
+      {
+       "id": 1067522,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507918,
+       "finished": 1796507977,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101368,
+   "number": 1760,
+   "event": "push",
+   "status": "success",
+   "created": 1796507787,
+   "started": 1796507841,
+   "finished": 1796507979,
+   "commit": "da518609db387c83e598bc69fbc10d1606281948",
+   "branch": "renovate/alpine-3.x",
+   "ref": "refs/heads/renovate/alpine-3.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/da518609db387c83e598bc69fbc10d1606281948",
+   "workflows": [
+    {
+     "id": 231903,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796507841,
+     "finished": 1796507979,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067513,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507842,
+       "finished": 1796507846,
+       "type": "clone"
+      },
+      {
+       "id": 1067514,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507846,
+       "finished": 1796507854,
+       "type": "commands"
+      },
+      {
+       "id": 1067515,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507897,
+       "type": "commands"
+      },
+      {
+       "id": 1067516,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507918,
+       "type": "commands"
+      },
+      {
+       "id": 1067517,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507919,
+       "finished": 1796507979,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101365,
+   "number": 1759,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1796507782,
+   "started": 1796507841,
+   "finished": 1796507978,
+   "commit": "f1b646c1ba98fdfc504e8fb0eb309950eb9c903e",
+   "branch": "main",
+   "ref": "refs/pull/417/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/417",
+   "workflows": [
+    {
+     "id": 231902,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796507841,
+     "finished": 1796507978,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067508,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507842,
+       "finished": 1796507847,
+       "type": "clone"
+      },
+      {
+       "id": 1067509,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507847,
+       "finished": 1796507854,
+       "type": "commands"
+      },
+      {
+       "id": 1067510,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507896,
+       "type": "commands"
+      },
+      {
+       "id": 1067511,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507918,
+       "type": "commands"
+      },
+      {
+       "id": 1067512,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507919,
+       "finished": 1796507976,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101363,
+   "number": 1757,
+   "event": "push",
+   "status": "success",
+   "created": 1796507778,
+   "started": 1796507841,
+   "finished": 1796507976,
+   "commit": "f1b646c1ba98fdfc504e8fb0eb309950eb9c903e",
+   "branch": "renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "ref": "refs/heads/renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/f1b646c1ba98fdfc504e8fb0eb309950eb9c903e",
+   "workflows": [
+    {
+     "id": 231901,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1796507841,
+     "finished": 1796507976,
+     "agent_id": 16459,
+     "platform": "",
+     "children": [
+      {
+       "id": 1067503,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507842,
+       "finished": 1796507846,
+       "type": "clone"
+      },
+      {
+       "id": 1067504,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507846,
+       "finished": 1796507854,
+       "type": "commands"
+      },
+      {
+       "id": 1067505,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507896,
+       "type": "commands"
+      },
+      {
+       "id": 1067506,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507854,
+       "finished": 1796507918,
+       "type": "commands"
+      },
+      {
+       "id": 1067507,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1796507919,
+       "finished": 1796507975,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 101011,
+   "number": 1756,
+   "event": "pull_request",
+   "status": "blocked",
+   "created": 1796126042,
+   "started": 0,
+   "finished": 0,
+   "commit": "e77d2d9b1cff17dab905b29483621c450ac3653f",
+   "branch": "main",
+   "ref": "refs/pull/416/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/416",
+   "workflows": [
+    {
+     "id": 231416,
+     "pid": 1,
+     "name": "test-release",
+     "state": "blocked",
+     "error": "",
+     "started": 0,
+     "finished": 0,
+     "agent_id": 0,
+     "platform": "",
+     "children": [
+      {
+       "id": 1065635,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "clone"
+      },
+      {
+       "id": 1065636,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1065637,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1065638,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "commands"
+      },
+      {
+       "id": 1065639,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "blocked",
+       "error": "",
+       "exit_code": 0,
+       "started": 0,
+       "finished": 0,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 100823,
+   "number": 1755,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795936981,
+   "started": 1795936983,
+   "finished": 1795937098,
+   "commit": "2e1db51cd93cb9cbfca49b1f653975e743cdf81f",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 231035,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795936983,
+     "finished": 1795937098,
+     "agent_id": 16422,
+     "platform": "",
+     "children": [
+      {
+       "id": 1063927,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936983,
+       "finished": 1795936986,
+       "type": "clone"
+      },
+      {
+       "id": 1063928,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936986,
+       "finished": 1795936987,
+       "type": "commands"
+      },
+      {
+       "id": 1063929,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936987,
+       "finished": 1795937020,
+       "type": "commands"
+      },
+      {
+       "id": 1063930,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936987,
+       "finished": 1795937042,
+       "type": "commands"
+      },
+      {
+       "id": 1063931,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795937042,
+       "finished": 1795937098,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 100819,
+   "number": 1754,
+   "event": "push",
+   "status": "success",
+   "created": 1795936965,
+   "started": 1795936968,
+   "finished": 1795937145,
+   "commit": "3b2348dfd811594ec939fd5b26ef3755f713e914",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/3b2348dfd811594ec939fd5b26ef3755f713e914",
+   "workflows": [
+    {
+     "id": 231030,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1795936968,
+     "finished": 1795936979,
+     "agent_id": 16422,
+     "platform": "",
+     "children": [
+      {
+       "id": 1063913,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936968,
+       "finished": 1795936970,
+       "type": "clone"
+      },
+      {
+       "id": 1063914,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936970,
+       "finished": 1795936979,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 231031,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795936968,
+     "finished": 1795937145,
+     "agent_id": 16422,
+     "platform": "",
+     "children": [
+      {
+       "id": 1063915,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936968,
+       "finished": 1795936970,
+       "type": "clone"
+      },
+      {
+       "id": 1063916,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936970,
+       "finished": 1795936971,
+       "type": "commands"
+      },
+      {
+       "id": 1063917,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936971,
+       "finished": 1795937145,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 100767,
+   "number": 1752,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795863998,
+   "started": 1795936831,
+   "finished": 1795936926,
+   "commit": "bd118c9c799068a1b8fcef91889466ee6c7df40c",
+   "branch": "main",
+   "ref": "refs/pull/415/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/415",
+   "workflows": [
+    {
+     "id": 231024,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795936831,
+     "finished": 1795936926,
+     "agent_id": 16422,
+     "platform": "",
+     "children": [
+      {
+       "id": 1063898,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936832,
+       "finished": 1795936834,
+       "type": "clone"
+      },
+      {
+       "id": 1063899,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936834,
+       "finished": 1795936840,
+       "type": "commands"
+      },
+      {
+       "id": 1063900,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936840,
+       "finished": 1795936864,
+       "type": "commands"
+      },
+      {
+       "id": 1063901,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936840,
+       "finished": 1795936889,
+       "type": "commands"
+      },
+      {
+       "id": 1063902,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795936889,
+       "finished": 1795936925,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 100018,
+   "number": 1751,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795316080,
+   "started": 1795316223,
+   "finished": 1795316369,
+   "commit": "af4715a6019240c880a154a9bd2a64b886a4937c",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 229677,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795316223,
+     "finished": 1795316369,
+     "agent_id": 16372,
+     "platform": "",
+     "children": [
+      {
+       "id": 1057436,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316224,
+       "finished": 1795316226,
+       "type": "clone"
+      },
+      {
+       "id": 1057437,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316226,
+       "finished": 1795316228,
+       "type": "commands"
+      },
+      {
+       "id": 1057438,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316228,
+       "finished": 1795316273,
+       "type": "commands"
+      },
+      {
+       "id": 1057439,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316228,
+       "finished": 1795316300,
+       "type": "commands"
+      },
+      {
+       "id": 1057440,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316300,
+       "finished": 1795316369,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 100016,
+   "number": 1750,
+   "event": "push",
+   "status": "success",
+   "created": 1795315665,
+   "started": 1795316064,
+   "finished": 1795316376,
+   "commit": "e2b9e57d8af89d5b66cf20923917de3821db4dbc",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/e2b9e57d8af89d5b66cf20923917de3821db4dbc",
+   "workflows": [
+    {
+     "id": 229675,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1795316064,
+     "finished": 1795316079,
+     "agent_id": 16372,
+     "platform": "",
+     "children": [
+      {
+       "id": 1057431,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316064,
+       "finished": 1795316067,
+       "type": "clone"
+      },
+      {
+       "id": 1057432,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316067,
+       "finished": 1795316078,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 229676,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795316079,
+     "finished": 1795316376,
+     "agent_id": 16372,
+     "platform": "",
+     "children": [
+      {
+       "id": 1057433,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316080,
+       "finished": 1795316083,
+       "type": "clone"
+      },
+      {
+       "id": 1057434,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316083,
+       "finished": 1795316084,
+       "type": "commands"
+      },
+      {
+       "id": 1057435,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795316084,
+       "finished": 1795316376,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99990,
+   "number": 1748,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795314978,
+   "started": 1795315519,
+   "finished": 1795315658,
+   "commit": "a7b315c2d1ac8f17973e19ef7503fb8e37a35eba",
+   "branch": "main",
+   "ref": "refs/pull/414/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/414",
+   "workflows": [
+    {
+     "id": 229666,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795315519,
+     "finished": 1795315658,
+     "agent_id": 16372,
+     "platform": "",
+     "children": [
+      {
+       "id": 1057401,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315520,
+       "finished": 1795315522,
+       "type": "clone"
+      },
+      {
+       "id": 1057402,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315523,
+       "finished": 1795315524,
+       "type": "commands"
+      },
+      {
+       "id": 1057403,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315524,
+       "finished": 1795315570,
+       "type": "commands"
+      },
+      {
+       "id": 1057404,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315524,
+       "finished": 1795315592,
+       "type": "commands"
+      },
+      {
+       "id": 1057405,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315592,
+       "finished": 1795315658,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99988,
+   "number": 1746,
+   "event": "push",
+   "status": "success",
+   "created": 1795314976,
+   "started": 1795315459,
+   "finished": 1795315602,
+   "commit": "a7b315c2d1ac8f17973e19ef7503fb8e37a35eba",
+   "branch": "renovate/pre-commit-non-major",
+   "ref": "refs/heads/renovate/pre-commit-non-major",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/a7b315c2d1ac8f17973e19ef7503fb8e37a35eba",
+   "workflows": [
+    {
+     "id": 229665,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795315459,
+     "finished": 1795315602,
+     "agent_id": 16372,
+     "platform": "",
+     "children": [
+      {
+       "id": 1057396,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315460,
+       "finished": 1795315462,
+       "type": "clone"
+      },
+      {
+       "id": 1057397,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315462,
+       "finished": 1795315472,
+       "type": "commands"
+      },
+      {
+       "id": 1057398,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315472,
+       "finished": 1795315521,
+       "type": "commands"
+      },
+      {
+       "id": 1057399,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315472,
+       "finished": 1795315550,
+       "type": "commands"
+      },
+      {
+       "id": 1057400,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795315550,
+       "finished": 1795315602,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99716,
+   "number": 1745,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795233845,
+   "started": 1795233946,
+   "finished": 1795234118,
+   "commit": "19a36539d542e8f3d8bff5fc1672a5346fa94abb",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 229338,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795233946,
+     "finished": 1795234118,
+     "agent_id": 16361,
+     "platform": "",
+     "children": [
+      {
+       "id": 1055957,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233947,
+       "finished": 1795233950,
+       "type": "clone"
+      },
+      {
+       "id": 1055958,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233950,
+       "finished": 1795233952,
+       "type": "commands"
+      },
+      {
+       "id": 1055959,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233952,
+       "finished": 1795234007,
+       "type": "commands"
+      },
+      {
+       "id": 1055960,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233952,
+       "finished": 1795234037,
+       "type": "commands"
+      },
+      {
+       "id": 1055961,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795234037,
+       "finished": 1795234118,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99712,
+   "number": 1744,
+   "event": "push",
+   "status": "success",
+   "created": 1795233725,
+   "started": 1795233831,
+   "finished": 1795234141,
+   "commit": "851b8fe770980e46f276381daecc7548fcb29a41",
+   "branch": "main",
+   "ref": "refs/heads/main",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/851b8fe770980e46f276381daecc7548fcb29a41",
+   "workflows": [
+    {
+     "id": 229331,
+     "pid": 1,
+     "name": "release",
+     "state": "success",
+     "error": "",
+     "started": 1795233831,
+     "finished": 1795233846,
+     "agent_id": 16361,
+     "platform": "",
+     "children": [
+      {
+       "id": 1055923,
+       "pid": 3,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233832,
+       "finished": 1795233834,
+       "type": "clone"
+      },
+      {
+       "id": 1055924,
+       "pid": 4,
+       "ppid": 1,
+       "name": "release",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233834,
+       "finished": 1795233845,
+       "type": "plugin"
+      }
+     ]
+    },
+    {
+     "id": 229332,
+     "pid": 2,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795233843,
+     "finished": 1795234141,
+     "agent_id": 16361,
+     "platform": "",
+     "children": [
+      {
+       "id": 1055925,
+       "pid": 5,
+       "ppid": 2,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233845,
+       "finished": 1795233847,
+       "type": "clone"
+      },
+      {
+       "id": 1055926,
+       "pid": 6,
+       "ppid": 2,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233847,
+       "finished": 1795233848,
+       "type": "commands"
+      },
+      {
+       "id": 1055927,
+       "pid": 7,
+       "ppid": 2,
+       "name": "release-next",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233848,
+       "finished": 1795234141,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99710,
+   "number": 1743,
+   "event": "push",
+   "status": "success",
+   "created": 1795233493,
+   "started": 1795233717,
+   "finished": 1795233842,
+   "commit": "4a3e0d43a4cd39b1db77a73069631ebc0449ac58",
+   "branch": "renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "ref": "refs/heads/renovate/woodpeckerci-plugin-ready-release-go-4.x",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/commit/4a3e0d43a4cd39b1db77a73069631ebc0449ac58",
+   "workflows": [
+    {
+     "id": 229330,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795233717,
+     "finished": 1795233842,
+     "agent_id": 16361,
+     "platform": "",
+     "children": [
+      {
+       "id": 1055918,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233718,
+       "finished": 1795233720,
+       "type": "clone"
+      },
+      {
+       "id": 1055919,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233720,
+       "finished": 1795233721,
+       "type": "commands"
+      },
+      {
+       "id": 1055920,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233721,
+       "finished": 1795233754,
+       "type": "commands"
+      },
+      {
+       "id": 1055921,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233721,
+       "finished": 1795233783,
+       "type": "commands"
+      },
+      {
+       "id": 1055922,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233783,
+       "finished": 1795233842,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99707,
+   "number": 1742,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1795233493,
+   "started": 1795233538,
+   "finished": 1795233716,
+   "commit": "4a3e0d43a4cd39b1db77a73069631ebc0449ac58",
+   "branch": "main",
+   "ref": "refs/pull/413/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/413",
+   "workflows": [
+    {
+     "id": 229329,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1795233538,
+     "finished": 1795233716,
+     "agent_id": 16361,
+     "platform": "",
+     "children": [
+      {
+       "id": 1055913,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233539,
+       "finished": 1795233541,
+       "type": "clone"
+      },
+      {
+       "id": 1055914,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233541,
+       "finished": 1795233551,
+       "type": "commands"
+      },
+      {
+       "id": 1055915,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233551,
+       "finished": 1795233609,
+       "type": "commands"
+      },
+      {
+       "id": 1055916,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233551,
+       "finished": 1795233650,
+       "type": "commands"
+      },
+      {
+       "id": 1055917,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1795233650,
+       "finished": 1795233716,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 99262,
+   "number": 1740,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1794858010,
+   "started": 1794868681,
+   "finished": 1794868769,
+   "commit": "76c29d1608016831efea06a90a2aa43e610c53ab",
+   "branch": "main",
+   "ref": "refs/pull/412/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/412",
+   "workflows": [
+    {
+     "id": 228607,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1794868681,
+     "finished": 1794868769,
+     "agent_id": 16333,
+     "platform": "",
+     "children": [
+      {
+       "id": 1052008,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794868682,
+       "finished": 1794868684,
+       "type": "clone"
+      },
+      {
+       "id": 1052009,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794868684,
+       "finished": 1794868693,
+       "type": "commands"
+      },
+      {
+       "id": 1052010,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794868693,
+       "finished": 1794868706,
+       "type": "commands"
+      },
+      {
+       "id": 1052011,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794868693,
+       "finished": 1794868730,
+       "type": "commands"
+      },
+      {
+       "id": 1052012,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794868730,
+       "finished": 1794868769,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 98617,
+   "number": 1739,
+   "event": "pull_request",
+   "status": "success",
+   "created": 1794361162,
+   "started": 1794361164,
+   "finished": 1794361246,
+   "commit": "50aa8c6d9fe15821929bb8c51eb37aa7622b66d9",
+   "branch": "main",
+   "ref": "refs/pull/411/head",
+   "forge_url": "https://github.com/woodpecker-ci/plugin-git/pull/411",
+   "workflows": [
+    {
+     "id": 227268,
+     "pid": 1,
+     "name": "test-release",
+     "state": "success",
+     "error": "",
+     "started": 1794361164,
+     "finished": 1794361246,
+     "agent_id": 16289,
+     "platform": "",
+     "children": [
+      {
+       "id": 1045421,
+       "pid": 2,
+       "ppid": 1,
+       "name": "clone",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794361166,
+       "finished": 1794361168,
+       "type": "clone"
+      },
+      {
+       "id": 1045422,
+       "pid": 3,
+       "ppid": 1,
+       "name": "vendor",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794361168,
+       "finished": 1794361169,
+       "type": "commands"
+      },
+      {
+       "id": 1045423,
+       "pid": 4,
+       "ppid": 1,
+       "name": "lint",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794361169,
+       "finished": 1794361188,
+       "type": "commands"
+      },
+      {
+       "id": 1045424,
+       "pid": 5,
+       "ppid": 1,
+       "name": "test",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794361169,
+       "finished": 1794361210,
+       "type": "commands"
+      },
+      {
+       "id": 1045425,
+       "pid": 6,
+       "ppid": 1,
+       "name": "build-dryrun",
+       "state": "success",
+       "error": "",
+       "exit_code": 0,
+       "started": 1794361210,
+       "finished": 1794361246,
+       "type": "plugin"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

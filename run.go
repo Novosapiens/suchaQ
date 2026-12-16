@@ -233,7 +233,7 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 				lines, err = readLines(s)
 			}
 			if err != nil {
-				fmt.Fprintf(out, "suchak: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
+				_, _ = fmt.Fprintf(out, "suchak: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
 				continue
 			}
 			for _, r := range rules {
@@ -257,16 +257,16 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 	sendCtx, cancel := context.WithTimeout(ctx, p.timeout)
 	defer cancel()
 	if err := p.exporter.Send(sendCtx, batch); err != nil {
-		fmt.Fprintf(out, "suchak: the collector at %s did not take the trace (%v); the pipeline is not failed for this\n", p.exporter.URL, err)
+		_, _ = fmt.Fprintf(out, "suchak: the collector at %s did not take the trace (%v); the pipeline is not failed for this\n", p.exporter.URL, err)
 		return nil
 	}
 
 	trace := built.Key.Trace().String()
-	fmt.Fprintf(out, "suchak: sent %d spans for %s #%d\n", len(spans), repo.FullName, pipeline.Number)
+	_, _ = fmt.Fprintf(out, "suchak: sent %d spans for %s #%d\n", len(spans), repo.FullName, pipeline.Number)
 	if cfg.TraceLink != "" {
-		fmt.Fprintf(out, "trace: %s\n", strings.ReplaceAll(cfg.TraceLink, "{trace_id}", trace))
+		_, _ = fmt.Fprintf(out, "trace: %s\n", strings.ReplaceAll(cfg.TraceLink, "{trace_id}", trace))
 	} else {
-		fmt.Fprintf(out, "trace id: %s\n", trace)
+		_, _ = fmt.Fprintf(out, "trace id: %s\n", trace)
 	}
 	return nil
 }

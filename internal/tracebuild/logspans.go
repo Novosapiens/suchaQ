@@ -113,7 +113,7 @@ func LogSpan(key ids.Key, s StepSpan, r *LogRule, lines []string, common []otlp.
 	}
 	span := otlp.Span{
 		TraceID:  key.Trace(),
-		SpanID:   key.LogSpan(s.Workflow, s.Step.Name, r.Name),
+		SpanID:   key.LogSpan(s.Workflow, s.Part, r.Name),
 		ParentID: s.SpanID,
 		Name:     r.Name,
 		Start:    start,

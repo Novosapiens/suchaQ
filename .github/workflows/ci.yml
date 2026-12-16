@@ -16,6 +16,18 @@ jobs:
       - run: go vet ./...
       - run: go test -race ./...
       - run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: golangci/golangci-lint-action@v8
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - run: docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable e2e/run.sh e2e/e2e-unit
+      - run: for f in Dockerfile e2e/Dockerfile; do docker run --rm -i hadolint/hadolint < "$f"; done
+      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -no-color
   image:
     runs-on: ubuntu-latest
     steps:

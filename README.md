@@ -126,8 +126,12 @@ root span  = sha256(key + " root")[0:16]
 workflow   = sha256(key + " workflow <workflow name>")[0:16]
 queued     = sha256(key + " workflow <workflow name> queued")[0:16]
 step       = sha256(key + " workflow <workflow name> step <step name>")[0:16]
+service    = sha256(key + " workflow <workflow name> service <service name>")[0:16]
 log span   = sha256(key + " workflow <workflow name> step <step name> log <span name>")[0:16]
 ```
+
+A service may share its name with a step (Woodpecker's own pipelines have a `postgres` service and a `postgres` step), so services have their own text.
+If two steps in one workflow still share a name and type, every one after the first (by pid) adds ` #<pid>` to its name.
 
 The creation time is in the key, so a pipeline number reused after a lost database starts a new trace instead of joining an old one.
 
@@ -184,6 +188,8 @@ docker buildx build --platform linux/amd64,linux/arm64 -t suchak .
 ```
 
 `go test` runs suchak against a fake Woodpecker API and an in-memory collector.
+It also replays 300 real pipelines, recorded from Woodpecker's own CI and from Codeberg's, and checks each trace against the pipeline's record: the span count, unique ids, parents, and results.
+`go run ./testdata/real/record` records them again; it keeps only the fields suchak reads, so author names, emails and commit messages are left out.
 
 `e2e/run.sh` runs suchak in a real CI system, entirely in Docker; the host needs only Docker with Compose.
 It starts Forgejo (as the git forge), a Woodpecker server, one agent on the docker backend and one on the local backend, and Jaeger (as the collector).
