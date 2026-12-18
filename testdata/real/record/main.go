@@ -1,5 +1,5 @@
 // Command record saves real pipelines from public Woodpecker servers as test
-// data for replay_test.go. It keeps only the fields suchak reads, so author
+// data for replay_test.go. It keeps only the fields suchaq reads, so author
 // names, emails and commit messages are left out.
 //
 //	go run ./testdata/real/record
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 )
 
 type source struct {
@@ -46,7 +46,7 @@ var client = &http.Client{Timeout: 30 * time.Second}
 
 func get(url string, out any) error {
 	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Set("User-Agent", "suchak-testdata-recorder")
+	req.Header.Set("User-Agent", "suchaq-testdata-recorder")
 	resp, err := client.Do(req)
 	if err != nil {
 		return err

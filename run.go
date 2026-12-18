@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
-	"github.com/Novosapiens/suchak/internal/otlp"
-	"github.com/Novosapiens/suchak/internal/tracebuild"
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/otlp"
+	"github.com/Novosapiens/suchaq/internal/tracebuild"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 )
 
 // Config is the plugin's settings, after defaults.
@@ -114,7 +114,7 @@ func allMarkers(rules []*tracebuild.LogRule, lines []string) bool {
 	return true
 }
 
-// logWait is how long suchak waits for a log's last lines to arrive.
+// logWait is how long suchaq waits for a log's last lines to arrive.
 var logWait = 2 * time.Second
 
 // prepare checks every setting before anything is read or sent.
@@ -126,7 +126,7 @@ func prepare(cfg Config, env Env, hc *http.Client) (*prepared, error) {
 		return nil, errors.New("woodpecker_server is not set and CI_SYSTEM_URL is empty")
 	}
 	if env.Repo == "" || env.Number == 0 {
-		return nil, errors.New("CI_REPO or CI_PIPELINE_NUMBER is empty: suchak must run as a Woodpecker step")
+		return nil, errors.New("CI_REPO or CI_PIPELINE_NUMBER is empty: suchaq must run as a Woodpecker step")
 	}
 	traces, err := tracesURL(cfg)
 	if err != nil {
@@ -206,7 +206,7 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 	if len(p.rules) > 0 {
 		// Woodpecker's agents send log lines in batches, up to a second after
 		// they are written, so a step that has just ended may not have its last
-		// lines stored yet. When a log lacks a marker, suchak waits once and
+		// lines stored yet. When a log lacks a marker, suchaq waits once and
 		// reads it again.
 		waited := false
 		readLines := func(s tracebuild.StepSpan) ([]string, error) {
@@ -233,7 +233,7 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 				lines, err = readLines(s)
 			}
 			if err != nil {
-				_, _ = fmt.Fprintf(out, "suchak: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
+				_, _ = fmt.Fprintf(out, "suchaq: could not read the log of %s/%s, so it has no log spans: %v\n", s.Workflow, s.Step.Name, err)
 				continue
 			}
 			for _, r := range rules {
@@ -249,7 +249,7 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 			otlp.String("service.name", cfg.ServiceName),
 			otlp.String("cicd.pipeline.name", pipeline.Event),
 		},
-		Scope:   "github.com/Novosapiens/suchak",
+		Scope:   "github.com/Novosapiens/suchaq",
 		Version: version,
 		Spans:   spans,
 	}
@@ -257,12 +257,12 @@ func run(ctx context.Context, cfg Config, env Env, hc *http.Client, out io.Write
 	sendCtx, cancel := context.WithTimeout(ctx, p.timeout)
 	defer cancel()
 	if err := p.exporter.Send(sendCtx, batch); err != nil {
-		_, _ = fmt.Fprintf(out, "suchak: the collector at %s did not take the trace (%v); the pipeline is not failed for this\n", p.exporter.URL, err)
+		_, _ = fmt.Fprintf(out, "suchaq: the collector at %s did not take the trace (%v); the pipeline is not failed for this\n", p.exporter.URL, err)
 		return nil
 	}
 
 	trace := built.Key.Trace().String()
-	_, _ = fmt.Fprintf(out, "suchak: sent %d spans for %s #%d\n", len(spans), repo.FullName, pipeline.Number)
+	_, _ = fmt.Fprintf(out, "suchaq: sent %d spans for %s #%d\n", len(spans), repo.FullName, pipeline.Number)
 	if cfg.TraceLink != "" {
 		_, _ = fmt.Fprintf(out, "trace: %s\n", strings.ReplaceAll(cfg.TraceLink, "{trace_id}", trace))
 	} else {

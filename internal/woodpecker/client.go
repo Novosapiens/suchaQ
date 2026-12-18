@@ -1,7 +1,7 @@
-// Package woodpecker is the small part of Woodpecker's REST API that suchak reads.
+// Package woodpecker is the small part of Woodpecker's REST API that suchaq reads.
 //
 // The types mirror go.woodpecker-ci.org/woodpecker/v3/woodpecker-go, holding
-// only the fields suchak uses, so the plugin does not pull in Woodpecker's
+// only the fields suchaq uses, so the plugin does not pull in Woodpecker's
 // whole module.
 package woodpecker
 

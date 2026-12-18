@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
-	"github.com/Novosapiens/suchak/internal/otlp"
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/otlp"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 )
 
 // Results, from OpenTelemetry's CI/CD conventions (cicd.pipeline.result and
@@ -27,7 +27,7 @@ const (
 type Input struct {
 	Repo     *woodpecker.Repo
 	Pipeline *woodpecker.Pipeline
-	// Self is the workflow suchak runs in. It is still running, so it gets no span.
+	// Self is the workflow suchaq runs in. It is still running, so it gets no span.
 	Self string
 	// PipelineURL is the pipeline's page; a workflow or step page adds "/<pid>".
 	PipelineURL string

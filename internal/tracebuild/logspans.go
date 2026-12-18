@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
-	"github.com/Novosapiens/suchak/internal/otlp"
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/otlp"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 )
 
 // LogRule makes a span from two marker lines in a step's log. Each pattern

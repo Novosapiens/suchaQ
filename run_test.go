@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 	collectorpb "go.opentelemetry.io/proto/otlp/collector/trace/v1"
 	commonpb "go.opentelemetry.io/proto/otlp/common/v1"
 	tracepb "go.opentelemetry.io/proto/otlp/trace/v1"
@@ -124,7 +124,7 @@ func (c *collector) spans(t *testing.T) []*tracepb.Span {
 }
 
 // pipeline: two finished workflows of two steps each, a skipped step, and the
-// running workflow suchak itself runs in.
+// running workflow suchaq itself runs in.
 func pipeline() *woodpecker.Pipeline {
 	return &woodpecker.Pipeline{
 		ID: 100, Number: 42, Event: "pull_request", Status: "running",
@@ -292,7 +292,7 @@ func TestTraceShapeIdsResultsAttributes(t *testing.T) {
 		}
 	}
 	if w := attrs(n["test"])["cicd.worker.name"]; w != "agent-2" {
-		t.Errorf("an agent suchak may not read is named %q, want agent-2", w)
+		t.Errorf("an agent suchaq may not read is named %q, want agent-2", w)
 	}
 	if !strings.Contains(out.String(), "trace id: "+key.Trace().String()) {
 		t.Errorf("output does not name the trace: %s", out.String())

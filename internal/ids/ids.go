@@ -1,8 +1,8 @@
-// Package ids works out suchak's trace and span ids.
+// Package ids works out suchaq's trace and span ids.
 //
 // The ids are not random: each is the start of a SHA-256 of a fixed text, so a
 // step can compute its workflow's span id (and hang its own spans under it)
-// before suchak has sent anything. The scheme is part of suchak's public
+// before suchaq has sent anything. The scheme is part of suchaq's public
 // contract: changing it is a breaking release.
 //
 //	key        = "woodpecker <owner/repo> <pipeline number> <pipeline created, unix seconds>"

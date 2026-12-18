@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Novosapiens/suchak/internal/woodpecker"
+	"github.com/Novosapiens/suchaq/internal/woodpecker"
 	tracepb "go.opentelemetry.io/proto/otlp/trace/v1"
 )
 
@@ -25,7 +25,7 @@ type realFile struct {
 // endedStates are the states of workflows and steps that ran and ended.
 var endedStates = map[string]bool{"success": true, "failure": true, "killed": true, "canceled": true, "error": true}
 
-// TestReplayRealPipelines runs suchak against real pipelines recorded from
+// TestReplayRealPipelines runs suchaq against real pipelines recorded from
 // public Woodpecker servers (Woodpecker's own CI and Codeberg's), served by a
 // fake API, and checks each trace against the pipeline's own record.
 func TestReplayRealPipelines(t *testing.T) {
@@ -71,7 +71,7 @@ func replay(t *testing.T, repo *woodpecker.Repo, p *woodpecker.Pipeline) {
 	}
 	spans := c.spans(t)
 
-	// What the record says suchak should send: a root, and for each workflow
+	// What the record says suchaq should send: a root, and for each workflow
 	// that ran, its span, a queued span if it waited, and a span per step that ran.
 	want := 1
 	wantResult := "success"

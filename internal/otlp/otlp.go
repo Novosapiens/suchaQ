@@ -1,6 +1,6 @@
 // Package otlp encodes spans as an OTLP/HTTP trace export and sends them.
 //
-// suchak builds finished spans with ids it chose itself and times it read from
+// suchaq builds finished spans with ids it chose itself and times it read from
 // Woodpecker, so it writes OTLP messages directly rather than going through
 // the OpenTelemetry SDK's tracer, which picks its own ids and clock.
 package otlp
@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/ids"
 	collectorpb "go.opentelemetry.io/proto/otlp/collector/trace/v1"
 	commonpb "go.opentelemetry.io/proto/otlp/common/v1"
 	resourcepb "go.opentelemetry.io/proto/otlp/resource/v1"
@@ -23,7 +23,7 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// Protocols suchak can send with.
+// Protocols suchaq can send with.
 const (
 	ProtocolProtobuf = "http/protobuf"
 	ProtocolJSON     = "http/json"

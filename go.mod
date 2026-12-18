@@ -1,4 +1,4 @@
-module github.com/Novosapiens/suchak
+module github.com/Novosapiens/suchaq
 
 go 1.27.5
 

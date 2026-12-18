@@ -1,4 +1,4 @@
-// Command driver runs suchak's end-to-end test inside the e2e compose stack.
+// Command driver runs suchaq's end-to-end test inside the e2e compose stack.
 //
 // It sets up Forgejo and Woodpecker the way a person would (an OAuth app, a
 // login, an API token, two repos), pushes the same pipeline to a repo built on
@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Novosapiens/suchak/internal/ids"
+	"github.com/Novosapiens/suchaq/internal/ids"
 )
 
 const (
@@ -292,9 +292,9 @@ func login(ctx context.Context) (string, error) {
 // ---- the pipeline ----
 
 func workflows(backend string) map[string]string {
-	image, tools, suchak := "alpine:3.22", "suchak-e2e-tools", "suchak:e2e"
+	image, tools, suchaq := "alpine:3.22", "suchaq-e2e-tools", "suchaq:e2e"
 	if backend == "local" {
-		image, tools, suchak = "sh", "sh", "suchak"
+		image, tools, suchaq = "sh", "sh", "suchaq"
 	}
 	return map[string]string{
 		".woodpecker/lint.yaml": fmt.Sprintf(`labels:
@@ -342,7 +342,7 @@ steps:
       send_seconds: 3
       woodpecker_token:
         from_secret: woodpecker_token
-`, backend, suchak),
+`, backend, suchaq),
 	}
 }
 
@@ -385,9 +385,9 @@ func runPipeline(ctx context.Context, auth authFn, backend string) run {
 
 	var repo wpRepo
 	must(do(ctx, nil, "POST", fmt.Sprintf("%s/api/repos?forge_remote_id=%d", wp, fr.ID), nil, auth, &repo))
-	tokenImage := "suchak:e2e"
+	tokenImage := "suchaq:e2e"
 	if backend == "local" {
-		tokenImage = "suchak"
+		tokenImage = "suchaq"
 	}
 	must(do(ctx, nil, "POST", fmt.Sprintf("%s/api/repos/%d/secrets", wp, repo.ID), map[string]any{
 		"name": "woodpecker_token", "value": currentToken(auth), "events": []string{"push", "manual"},
@@ -521,8 +521,8 @@ func verify(ctx context.Context, auth authFn, backend string, r run) []string {
 	check(wfState["lint"] == "failure" && wfState["test"] == "success" && wfState["trace"] == "success",
 		"workflows: lint failure, test success, trace success (got %v)", wfState)
 
-	traceLog := logWith(ctx, auth, r, steps["trace/trace"].ID, "suchak: sent")
-	check(strings.Contains(traceLog, "suchak: sent"), "the trace step says it sent the trace:\n%s", indent(traceLog))
+	traceLog := logWith(ctx, auth, r, steps["trace/trace"].ID, "suchaq: sent")
+	check(strings.Contains(traceLog, "suchaq: sent"), "the trace step says it sent the trace:\n%s", indent(traceLog))
 	deadLog := logWith(ctx, auth, r, steps["trace/trace-dead"].ID, "did not take the trace")
 	check(steps["trace/trace-dead"].State == "success" && strings.Contains(deadLog, "did not take the trace"),
 		"with no collector, the step passes and says why (%s):\n%s", steps["trace/trace-dead"].State, indent(deadLog))
@@ -608,7 +608,7 @@ func verify(ctx context.Context, auth authFn, backend string, r run) []string {
 			"step lint/lint: failure, exit code 1, status error")
 	}
 	check(byPath["lint/after"] == nil, "the skipped step lint/after has no span (Woodpecker: %s)", steps["lint/after"].State)
-	check(byPath["trace"] == nil, "suchak's own workflow has no span")
+	check(byPath["trace"] == nil, "suchaq's own workflow has no span")
 	if s := byPath["unit/engine wait"]; s != nil {
 		if s.isError() {
 			fmt.Printf("  engine wait has status error: %s\n  the unit step's log entries:\n", s.tag("otel.status_description"))

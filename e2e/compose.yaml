@@ -2,11 +2,11 @@
 # through), a Woodpecker server, a docker-backend agent, a local-backend
 # agent, Jaeger (the OTLP collector), and the driver that runs the test.
 # Start it with e2e/run.sh.
-name: suchak-e2e
+name: suchaq-e2e
 
 networks:
   default:
-    name: suchak-e2e
+    name: suchaq-e2e
 
 volumes:
   forgejo:
@@ -83,12 +83,12 @@ services:
       WOODPECKER_BACKEND: docker
       # Step containers run on the host's Docker and join this network to
       # reach Forgejo, Woodpecker and Jaeger.
-      WOODPECKER_BACKEND_DOCKER_NETWORK: suchak-e2e
+      WOODPECKER_BACKEND_DOCKER_NETWORK: suchaq-e2e
     volumes: [/var/run/docker.sock:/var/run/docker.sock]
 
   agent-local:
     <<: *agent
-    image: suchak-e2e-agent-local
+    image: suchaq-e2e-agent-local
     build: {context: .., dockerfile: e2e/Dockerfile, target: agent-local}
     environment:
       WOODPECKER_SERVER: woodpecker:9000
@@ -101,7 +101,7 @@ services:
     ports: ["127.0.0.1:${JAEGER_PORT:-16686}:16686"]
 
   driver:
-    image: suchak-e2e-driver
+    image: suchaq-e2e-driver
     build: {context: .., dockerfile: e2e/Dockerfile, target: driver}
     depends_on:
       forgejo-init: {condition: service_completed_successfully}

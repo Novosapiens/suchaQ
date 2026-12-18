@@ -23,10 +23,10 @@ jobs:
             for arch in amd64 arm64; do
               CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath \
                 -ldflags "-s -w -X main.version=${GITHUB_REF_NAME}" \
-                -o "dist/suchak_${os}_${arch}" .
+                -o "dist/suchaq_${os}_${arch}" .
             done
           done
-          cd dist && sha256sum suchak_* > checksums.txt
+          cd dist && sha256sum suchaq_* > checksums.txt
       - name: release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,7 +45,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/novosapiens/suchak
+          images: ghcr.io/novosapiens/suchaq
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

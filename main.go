@@ -1,4 +1,4 @@
-// Command suchak is a Woodpecker CI plugin that sends each pipeline as one
+// Command suchaq is a Woodpecker CI plugin that sends each pipeline as one
 // OpenTelemetry trace.
 package main
 
@@ -41,7 +41,7 @@ func flags() []cli.Flag {
 func main() {
 	var p *plugin.Plugin
 	p = plugin.New(plugin.Options{
-		Name:            "suchak",
+		Name:            "suchaq",
 		Description:     "Send each Woodpecker pipeline as one OpenTelemetry trace",
 		Version:         version,
 		Flags:           flags(),
