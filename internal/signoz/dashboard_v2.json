@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "v6",
+  "name": "",
+  "tags": [
+    {
+      "key": "tool",
+      "value": "suchaq"
+    }
+  ],
+  "spec": {
+    "display": {
+      "name": "${title}",
+      "description": "Woodpecker's CI runs, from the traces suchaq sends. Loaded by `suchaq signoz dashboard`; edits made here are replaced the next time it runs."
+    },
+    "variables": [],
+    "layouts": [
+      {
+        "kind": "Grid",
+        "spec": {
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 6,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/step-time"
+              }
+            },
+            {
+              "x": 6,
+              "y": 0,
+              "width": 6,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/step-failure-rate"
+              }
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "width": 6,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/queue-wait"
+              }
+            },
+            {
+              "x": 6,
+              "y": 6,
+              "width": 6,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/slowest-step"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "panels": {
+      "step-time": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Time per step, by day",
+            "description": "The average time each step took, a point per day."
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": {
+              "visualization": {
+                "timePreference": "global_time"
+              },
+              "formatting": {
+                "unit": "ns",
+                "decimalPrecision": "2"
+              },
+              "legend": {
+                "position": "bottom"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "plugin": {
+                  "kind": "signoz/CompositeQuery",
+                  "spec": {
+                    "queries": [
+                      {
+                        "type": "builder_query",
+                        "spec": {
+                          "name": "A",
+                          "signal": "traces",
+                          "disabled": false,
+                          "filter": {
+                            "expression": "service.name = '${service_name}' AND woodpecker.step.type EXISTS"
+                          },
+                          "aggregations": [
+                            {
+                              "expression": "avg(duration_nano)"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "name": "cicd.pipeline.task.name",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            }
+                          ],
+                          "stepInterval": 86400,
+                          "legend": "{{cicd.pipeline.task.name}}"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "step-failure-rate": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Failure rate per step",
+            "description": "Of each step's runs in the time range, the share in percent that failed, broke or ran over their time limit. Cancelled runs count as runs, not as failures."
+          },
+          "plugin": {
+            "kind": "signoz/TablePanel",
+            "spec": {
+              "visualization": {
+                "timePreference": "global_time"
+              },
+              "formatting": {
+                "columnUnits": {
+                  "F1": "percent"
+                },
+                "decimalPrecision": "2"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "scalar",
+              "spec": {
+                "plugin": {
+                  "kind": "signoz/CompositeQuery",
+                  "spec": {
+                    "queries": [
+                      {
+                        "type": "builder_query",
+                        "spec": {
+                          "name": "A",
+                          "signal": "traces",
+                          "disabled": true,
+                          "filter": {
+                            "expression": "service.name = '${service_name}' AND woodpecker.step.type EXISTS AND cicd.pipeline.task.run.result IN ('failure', 'error', 'timeout')"
+                          },
+                          "aggregations": [
+                            {
+                              "expression": "count()"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "name": "cicd.pipeline.task.name",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            }
+                          ],
+                          "legend": "failed"
+                        }
+                      },
+                      {
+                        "type": "builder_query",
+                        "spec": {
+                          "name": "B",
+                          "signal": "traces",
+                          "disabled": true,
+                          "filter": {
+                            "expression": "service.name = '${service_name}' AND woodpecker.step.type EXISTS"
+                          },
+                          "aggregations": [
+                            {
+                              "expression": "count()"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "name": "cicd.pipeline.task.name",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            }
+                          ],
+                          "legend": "runs"
+                        }
+                      },
+                      {
+                        "type": "builder_formula",
+                        "spec": {
+                          "name": "F1",
+                          "expression": "A * 100 / B",
+                          "legend": "failure rate %",
+                          "disabled": false
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "queue-wait": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Queue wait per lane",
+            "description": "How long workflows waited for a free agent (the \"queued\" spans), on average per agent, a point per hour."
+          },
+          "plugin": {
+            "kind": "signoz/TimeSeriesPanel",
+            "spec": {
+              "visualization": {
+                "timePreference": "global_time"
+              },
+              "formatting": {
+                "unit": "ns",
+                "decimalPrecision": "2"
+              },
+              "legend": {
+                "position": "bottom"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "time_series",
+              "spec": {
+                "plugin": {
+                  "kind": "signoz/CompositeQuery",
+                  "spec": {
+                    "queries": [
+                      {
+                        "type": "builder_query",
+                        "spec": {
+                          "name": "A",
+                          "signal": "traces",
+                          "disabled": false,
+                          "filter": {
+                            "expression": "service.name = '${service_name}' AND cicd.pipeline.run.state = 'pending'"
+                          },
+                          "aggregations": [
+                            {
+                              "expression": "avg(duration_nano)"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "name": "cicd.worker.name",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            }
+                          ],
+                          "stepInterval": 3600,
+                          "legend": "{{cicd.worker.name}}"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "slowest-step": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Slowest steps per pipeline",
+            "description": "Each pipeline's steps by the time they took, slowest first: the top row of a pipeline is the step that held it up."
+          },
+          "plugin": {
+            "kind": "signoz/TablePanel",
+            "spec": {
+              "visualization": {
+                "timePreference": "global_time"
+              },
+              "formatting": {
+                "columnUnits": {
+                  "A": "ns"
+                },
+                "decimalPrecision": "2"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "scalar",
+              "spec": {
+                "plugin": {
+                  "kind": "signoz/CompositeQuery",
+                  "spec": {
+                    "queries": [
+                      {
+                        "type": "builder_query",
+                        "spec": {
+                          "name": "A",
+                          "signal": "traces",
+                          "disabled": false,
+                          "filter": {
+                            "expression": "service.name = '${service_name}' AND woodpecker.step.type EXISTS"
+                          },
+                          "aggregations": [
+                            {
+                              "expression": "max(duration_nano)"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "name": "cicd.pipeline.run.id",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            },
+                            {
+                              "name": "cicd.pipeline.task.name",
+                              "fieldContext": "attribute",
+                              "fieldDataType": "string"
+                            }
+                          ],
+                          "legend": "time",
+                          "limit": 100,
+                          "order": [
+                            {
+                              "key": {
+                                "name": "max(duration_nano)"
+                              },
+                              "direction": "desc"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

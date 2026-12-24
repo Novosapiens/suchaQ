@@ -1,0 +1,460 @@
+{
+  "title": "${title}",
+  "description": "Woodpecker's CI runs, from the traces suchaq sends. Loaded by `suchaq signoz dashboard`; edits made here are replaced the next time it runs.",
+  "tags": [
+    "suchaq",
+    "ci"
+  ],
+  "version": "v4",
+  "variables": {},
+  "layout": [
+    {
+      "i": "step-time",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 6
+    },
+    {
+      "i": "step-failure-rate",
+      "x": 6,
+      "y": 0,
+      "w": 6,
+      "h": 6
+    },
+    {
+      "i": "queue-wait",
+      "x": 0,
+      "y": 6,
+      "w": 6,
+      "h": 6
+    },
+    {
+      "i": "slowest-step",
+      "x": 6,
+      "y": 6,
+      "w": 6,
+      "h": 6
+    }
+  ],
+  "widgets": [
+    {
+      "id": "step-time",
+      "title": "Time per step, by day",
+      "description": "The average time each step took, a point per day.",
+      "panelTypes": "graph",
+      "timePreferance": "GLOBAL_TIME",
+      "yAxisUnit": "ns",
+      "opacity": "1",
+      "nullZeroValues": "zero",
+      "isStacked": false,
+      "fillSpans": false,
+      "softMin": null,
+      "softMax": null,
+      "thresholds": [],
+      "selectedLogFields": [],
+      "selectedTracesFields": [],
+      "query": {
+        "queryType": "builder",
+        "promql": [],
+        "clickhouse_sql": [],
+        "builder": {
+          "queryFormulas": [],
+          "queryData": [
+            {
+              "queryName": "A",
+              "expression": "A",
+              "dataSource": "traces",
+              "aggregateOperator": "avg",
+              "aggregateAttribute": {
+                "key": "durationNano",
+                "dataType": "float64",
+                "type": "",
+                "isColumn": true,
+                "isJSON": false
+              },
+              "timeAggregation": "avg",
+              "spaceAggregation": "sum",
+              "filters": {
+                "op": "AND",
+                "items": [
+                  {
+                    "key": {
+                      "key": "serviceName",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": true,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "${service_name}"
+                  },
+                  {
+                    "key": {
+                      "key": "woodpecker.step.type",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "exists",
+                    "value": ""
+                  }
+                ]
+              },
+              "groupBy": [
+                {
+                  "key": "cicd.pipeline.task.name",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                }
+              ],
+              "orderBy": [],
+              "having": [],
+              "limit": null,
+              "stepInterval": 86400,
+              "reduceTo": "avg",
+              "legend": "{{cicd.pipeline.task.name}}",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "step-failure-rate",
+      "title": "Failure rate per step",
+      "description": "Of each step's runs in the time range, the share in percent that failed, broke or ran over their time limit. Cancelled runs count as runs, not as failures.",
+      "panelTypes": "table",
+      "timePreferance": "GLOBAL_TIME",
+      "yAxisUnit": "percent",
+      "selectedLogFields": [],
+      "selectedTracesFields": [],
+      "query": {
+        "queryType": "builder",
+        "promql": [],
+        "clickhouse_sql": [],
+        "builder": {
+          "queryFormulas": [
+            {
+              "queryName": "F1",
+              "expression": "A * 100 / B",
+              "legend": "failure rate %",
+              "disabled": false
+            }
+          ],
+          "queryData": [
+            {
+              "queryName": "A",
+              "expression": "A",
+              "dataSource": "traces",
+              "aggregateOperator": "count",
+              "aggregateAttribute": {
+                "key": "",
+                "dataType": "",
+                "type": "",
+                "isColumn": false,
+                "isJSON": false
+              },
+              "timeAggregation": "count",
+              "spaceAggregation": "sum",
+              "filters": {
+                "op": "AND",
+                "items": [
+                  {
+                    "key": {
+                      "key": "serviceName",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": true,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "${service_name}"
+                  },
+                  {
+                    "key": {
+                      "key": "cicd.pipeline.task.run.result",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "in",
+                    "value": [
+                      "failure",
+                      "error",
+                      "timeout"
+                    ]
+                  },
+                  {
+                    "key": {
+                      "key": "woodpecker.step.type",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "exists",
+                    "value": ""
+                  }
+                ]
+              },
+              "groupBy": [
+                {
+                  "key": "cicd.pipeline.task.name",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                }
+              ],
+              "orderBy": [],
+              "having": [],
+              "limit": null,
+              "stepInterval": 86400,
+              "reduceTo": "sum",
+              "legend": "failed",
+              "disabled": true
+            },
+            {
+              "queryName": "B",
+              "expression": "B",
+              "dataSource": "traces",
+              "aggregateOperator": "count",
+              "aggregateAttribute": {
+                "key": "",
+                "dataType": "",
+                "type": "",
+                "isColumn": false,
+                "isJSON": false
+              },
+              "timeAggregation": "count",
+              "spaceAggregation": "sum",
+              "filters": {
+                "op": "AND",
+                "items": [
+                  {
+                    "key": {
+                      "key": "serviceName",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": true,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "${service_name}"
+                  },
+                  {
+                    "key": {
+                      "key": "woodpecker.step.type",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "exists",
+                    "value": ""
+                  }
+                ]
+              },
+              "groupBy": [
+                {
+                  "key": "cicd.pipeline.task.name",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                }
+              ],
+              "orderBy": [],
+              "having": [],
+              "limit": null,
+              "stepInterval": 86400,
+              "reduceTo": "sum",
+              "legend": "runs",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "queue-wait",
+      "title": "Queue wait per lane",
+      "description": "How long workflows waited for a free agent (the \"queued\" spans), on average per agent, a point per hour.",
+      "panelTypes": "graph",
+      "timePreferance": "GLOBAL_TIME",
+      "yAxisUnit": "ns",
+      "opacity": "1",
+      "nullZeroValues": "zero",
+      "isStacked": false,
+      "fillSpans": false,
+      "softMin": null,
+      "softMax": null,
+      "thresholds": [],
+      "selectedLogFields": [],
+      "selectedTracesFields": [],
+      "query": {
+        "queryType": "builder",
+        "promql": [],
+        "clickhouse_sql": [],
+        "builder": {
+          "queryFormulas": [],
+          "queryData": [
+            {
+              "queryName": "A",
+              "expression": "A",
+              "dataSource": "traces",
+              "aggregateOperator": "avg",
+              "aggregateAttribute": {
+                "key": "durationNano",
+                "dataType": "float64",
+                "type": "",
+                "isColumn": true,
+                "isJSON": false
+              },
+              "timeAggregation": "avg",
+              "spaceAggregation": "sum",
+              "filters": {
+                "op": "AND",
+                "items": [
+                  {
+                    "key": {
+                      "key": "serviceName",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": true,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "${service_name}"
+                  },
+                  {
+                    "key": {
+                      "key": "cicd.pipeline.run.state",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "pending"
+                  }
+                ]
+              },
+              "groupBy": [
+                {
+                  "key": "cicd.worker.name",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                }
+              ],
+              "orderBy": [],
+              "having": [],
+              "limit": null,
+              "stepInterval": 3600,
+              "reduceTo": "avg",
+              "legend": "{{cicd.worker.name}}",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slowest-step",
+      "title": "Slowest steps per pipeline",
+      "description": "Each pipeline's steps by the time they took, slowest first: the top row of a pipeline is the step that held it up.",
+      "panelTypes": "table",
+      "timePreferance": "GLOBAL_TIME",
+      "yAxisUnit": "ns",
+      "selectedLogFields": [],
+      "selectedTracesFields": [],
+      "query": {
+        "queryType": "builder",
+        "promql": [],
+        "clickhouse_sql": [],
+        "builder": {
+          "queryFormulas": [],
+          "queryData": [
+            {
+              "queryName": "A",
+              "expression": "A",
+              "dataSource": "traces",
+              "aggregateOperator": "max",
+              "aggregateAttribute": {
+                "key": "durationNano",
+                "dataType": "float64",
+                "type": "",
+                "isColumn": true,
+                "isJSON": false
+              },
+              "timeAggregation": "max",
+              "spaceAggregation": "max",
+              "filters": {
+                "op": "AND",
+                "items": [
+                  {
+                    "key": {
+                      "key": "serviceName",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": true,
+                      "isJSON": false
+                    },
+                    "op": "=",
+                    "value": "${service_name}"
+                  },
+                  {
+                    "key": {
+                      "key": "woodpecker.step.type",
+                      "dataType": "string",
+                      "type": "tag",
+                      "isColumn": false,
+                      "isJSON": false
+                    },
+                    "op": "exists",
+                    "value": ""
+                  }
+                ]
+              },
+              "groupBy": [
+                {
+                  "key": "cicd.pipeline.run.id",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                },
+                {
+                  "key": "cicd.pipeline.task.name",
+                  "dataType": "string",
+                  "type": "tag",
+                  "isColumn": false,
+                  "isJSON": false
+                }
+              ],
+              "orderBy": [
+                {
+                  "columnName": "#SIGNOZ_VALUE",
+                  "order": "desc"
+                }
+              ],
+              "having": [],
+              "limit": 100,
+              "stepInterval": 86400,
+              "reduceTo": "max",
+              "legend": "",
+              "disabled": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
