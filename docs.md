@@ -56,8 +56,41 @@ steps:
       trace_link: https://signoz.example/trace/{trace_id}
 ```
 
+## SigNoz commands (optional)
+
+With SigNoz as the backend, `command` makes a step load a CI dashboard or slow-step alert rules into it, instead of sending the trace.
+This works with SigNoz only; the trace step itself works with any OTLP backend and never calls SigNoz's API.
+
+- `signoz dashboard` adds a dashboard with the time and failure rate per step, the queue wait, and the slowest steps. Run again, it updates the one with the same title.
+- `signoz alerts` adds rules that fire when the p75 of a step, or of a span from `log_spans`, is above its limit over 7 days. Run again, it updates them and deletes those no longer in the settings. It only touches rules whose name starts with `suchaq: slow`. Alerts have the labels `source: suchaq` and `kind: step` or `kind: log_span`, for SigNoz's routing policies to match.
+
+| Name | Default | Description |
+| --- | --- | --- |
+| `command` | none (sends the trace) | `signoz dashboard` or `signoz alerts` |
+| `signoz_url` | none (required) | the address of SigNoz's own pages |
+| `signoz_api_key` | none (required) | a SigNoz API key with the Editor or Admin role; use a secret |
+| `service_name` | `woodpecker` | the traces' `service.name`, as in the trace step |
+| `signoz_dashboard_title` | `Woodpecker CI` | the dashboard's title |
+| `slow_steps` | none (required for alerts) | `limit_seconds`, and `limits` as a map of name to seconds |
+| `log_span_waits` | none | a list of log spans that are waits, which no rule counts |
+
+```yaml
+steps:
+  - name: alerts
+    image: ghcr.io/novosapiens/suchaq
+    settings:
+      command: signoz alerts
+      signoz_url: https://signoz.example
+      signoz_api_key:
+        from_secret: signoz_api_key
+      slow_steps:
+        limit_seconds: 300
+        limits:
+          build: 900
+```
+
 ## Security
 
 suchaq has no setting that runs commands or reads files from the workspace.
-It never prints the token or header values.
+It never prints the token, the SigNoz key or header values.
 To keep other images from reading the token, limit its secret to suchaq's image (`--image ghcr.io/novosapiens/suchaq`).

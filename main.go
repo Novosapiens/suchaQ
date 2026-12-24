@@ -35,6 +35,43 @@ func flags() []cli.Flag {
 			Sources: cli.EnvVars("PLUGIN_LOG_SPANS")},
 		&cli.IntFlag{Name: "send-seconds", Usage: "the most seconds one send waits", Value: 10,
 			Sources: cli.EnvVars("PLUGIN_SEND_SECONDS")},
+
+		&cli.StringFlag{Name: "command", Usage: "run this command instead of sending the trace: \"signoz dashboard\" or \"signoz alerts\"",
+			Sources: cli.EnvVars("PLUGIN_COMMAND")},
+		&cli.StringFlag{Name: "signoz-url", Usage: "SigNoz's address, for the signoz commands",
+			Sources: cli.EnvVars("PLUGIN_SIGNOZ_URL")},
+		&cli.StringFlag{Name: "signoz-api-key", Usage: "a SigNoz API key with the Editor or Admin role, for the signoz commands",
+			Sources: cli.EnvVars("PLUGIN_SIGNOZ_API_KEY")},
+		&cli.StringFlag{Name: "signoz-dashboard-title", Usage: "the title of the dashboard \"signoz dashboard\" loads", Value: "Woodpecker CI",
+			Sources: cli.EnvVars("PLUGIN_SIGNOZ_DASHBOARD_TITLE")},
+		&cli.StringFlag{Name: "slow-steps", Usage: "the limits \"signoz alerts\" loads, {limit_seconds, limits: {name: seconds}}",
+			Sources: cli.EnvVars("PLUGIN_SLOW_STEPS")},
+		&cli.StringFlag{Name: "log-span-waits", Usage: "log spans that are waits for a machine, which no alert rule counts",
+			Sources: cli.EnvVars("PLUGIN_LOG_SPAN_WAITS")},
+	}
+}
+
+func signozConfig(c *cli.Command) SigNozConfig {
+	return SigNozConfig{
+		URL:         c.String("signoz-url"),
+		APIKey:      c.String("signoz-api-key"),
+		Title:       c.String("signoz-dashboard-title"),
+		ServiceName: c.String("service-name"),
+		SlowSteps:   c.String("slow-steps"),
+		Waits:       c.String("log-span-waits"),
+	}
+}
+
+// signozCommand is "suchaq signoz <name>", for running by hand. A pipeline
+// step uses the command setting, since Woodpecker lets a step with settings
+// change neither its entrypoint nor its arguments.
+func signozCommand(name, usage string) *cli.Command {
+	return &cli.Command{
+		Name:  name,
+		Usage: usage,
+		Action: func(ctx context.Context, c *cli.Command) error {
+			return runSigNoz(ctx, "signoz "+name, signozConfig(c), plugin.HTTPClientFromContext(c, true), os.Stdout)
+		},
 	}
 }
 
@@ -48,6 +85,9 @@ func main() {
 		EnableHTTPProxy: true,
 		Execute: func(ctx context.Context) error {
 			c := p.App
+			if name := c.String("command"); name != "" {
+				return runSigNoz(ctx, name, signozConfig(c), p.HTTPClient(), os.Stdout)
+			}
 			cfg := Config{
 				Endpoint:       c.String("otlp-endpoint"),
 				TracesEndpoint: c.String("otlp-traces-endpoint"),
@@ -69,6 +109,14 @@ func main() {
 		Flags: []cli.Flag{&cli.BoolFlag{Name: "step", Usage: "use this step's span, not its workflow's"}},
 		Action: func(_ context.Context, c *cli.Command) error {
 			return traceparent(envFromOS(), c.Bool("step"), os.Stdout)
+		},
+	})
+	p.App.Commands = append(p.App.Commands, &cli.Command{
+		Name:  "signoz",
+		Usage: "load suchaq's dashboard or alert rules into SigNoz",
+		Commands: []*cli.Command{
+			signozCommand("dashboard", "add or update the CI dashboard"),
+			signozCommand("alerts", "add, update and delete the slow-step alert rules"),
 		},
 	})
 	p.Run()

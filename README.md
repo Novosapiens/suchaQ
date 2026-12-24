@@ -179,6 +179,82 @@ If a log still has only one of the two markers, the span runs to the step's end 
 If a log has neither marker, there is no span.
 This reads every matching step's log, so use `steps:` on pipelines with large logs.
 
+## SigNoz: a dashboard and slow-step alerts
+
+suchaq works with any OTLP backend.
+If yours is [SigNoz](https://signoz.io), two optional commands load a ready-made dashboard and alert rules into it, through its API.
+They are separate from the trace step, which never calls SigNoz's API.
+Run them by hand, or as steps of their own, for example on a cron:
+
+```yaml
+when:
+  - event: cron
+    cron: signoz
+skip_clone: true
+
+steps:
+  - name: dashboard
+    image: ghcr.io/novosapiens/suchaq
+    settings:
+      command: signoz dashboard
+      signoz_url: https://signoz.example
+      signoz_api_key:
+        from_secret: signoz_api_key
+  - name: alerts
+    image: ghcr.io/novosapiens/suchaq
+    settings:
+      command: signoz alerts
+      signoz_url: https://signoz.example
+      signoz_api_key:
+        from_secret: signoz_api_key
+      slow_steps:
+        limit_seconds: 300        # for every step and log span
+        limits:                   # except these
+          build: 900
+          engine wait: 30
+      log_span_waits: [wait for room]
+```
+
+By hand, the same settings are flags (`suchaq signoz alerts --help` lists them) or `PLUGIN_` variables, which keep the key out of the shell's history:
+
+```sh
+export PLUGIN_SIGNOZ_URL=https://signoz.example PLUGIN_SIGNOZ_API_KEY=...
+suchaq signoz dashboard
+suchaq signoz alerts --slow-steps '{"limit_seconds": 300}'
+```
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `command` | `signoz dashboard` or `signoz alerts`, in place of sending the trace | sends the trace |
+| `signoz_url` | the address of SigNoz's own pages, not the collector's | **required** |
+| `signoz_api_key` | a SigNoz API key with the Editor or Admin role; from a secret | **required** |
+| `service_name` | the `service.name` your traces have: the same value as in the trace step | `woodpecker` |
+| `signoz_dashboard_title` | the dashboard's title | `Woodpecker CI` |
+| `slow_steps` | the alerts' limits: `limit_seconds`, and `limits` for names with their own | **required** for `signoz alerts` |
+| `log_span_waits` | log spans that are waits for a machine, which no rule counts | none |
+
+These commands fail their step when SigNoz can't be reached or refuses, and say why.
+They never print the key.
+They were tested against SigNoz v0.110 and v0.157, whose APIs differ.
+
+### The dashboard
+
+`suchaq signoz dashboard` adds a dashboard with four panels: time per step by day, failure rate per step, queue wait per lane (the agent that took the workflow), and the slowest steps per pipeline.
+Run again, it replaces the dashboard with the same title, so make your own changes in a copy.
+
+### The alert rules
+
+`suchaq signoz alerts` adds rules that fire when a step's p75 over the last 7 days (the time 3 runs in 4 stay under) is above its limit.
+SigNoz checks them every hour.
+
+- One rule covers all steps at `limit_seconds`, and each name in `limits` has a rule of its own.
+- The [log spans](#spans-from-step-logs) get the same rules, by span name. A name in `limits` counts for both a step and a log span with that name.
+- Every rule's name starts with `suchaq: slow`. Run again, the command updates these rules, adds new ones, and deletes those no longer in the settings. It never touches a rule without that prefix. So use one group of settings per SigNoz: a second one would replace the first one's rules.
+- Every rule has the labels `source: suchaq` and `kind: step` or `kind: log_span`. The alert also names the step in `cicd.pipeline.task.name`, or the log span in `name`.
+
+A firing alert shows in SigNoz's list of alerts.
+To send it somewhere, add a routing policy in SigNoz that matches those labels, such as `source == "suchaq"`: the rules name no notification channel of their own.
+
 ## Building and testing
 
 ```sh

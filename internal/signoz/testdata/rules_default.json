@@ -1,0 +1,130 @@
+[
+  {
+    "alert": "suchaq: slow steps",
+    "alertType": "TRACES_BASED_ALERT",
+    "annotations": {
+      "description": "Its p75 over the last 7 days is {{$value}}, above its limit of {{$threshold}}.",
+      "summary": "CI step {{$cicd.pipeline.task.name}} is slow"
+    },
+    "condition": {
+      "compositeQuery": {
+        "panelType": "graph",
+        "queries": [
+          {
+            "spec": {
+              "disabled": false,
+              "legend": "{{cicd.pipeline.task.name}}",
+              "name": "A",
+              "query": "SELECT toDateTime(intDiv({{.end_timestamp_ms}}, 1000)) AS ts, toString(attributes_string['cicd.pipeline.task.name']) AS `cicd.pipeline.task.name`, quantile(0.75)(duration_nano) AS value FROM signoz_traces.distributed_signoz_index_v3 WHERE timestamp >= fromUnixTimestamp64Milli(toInt64({{.start_timestamp_ms}})) AND timestamp < fromUnixTimestamp64Milli(toInt64({{.end_timestamp_ms}})) AND ts_bucket_start >= intDiv({{.start_timestamp_ms}}, 1000) - 1800 AND ts_bucket_start <= intDiv({{.end_timestamp_ms}}, 1000) AND resources_string['service.name'] = 'woodpecker' AND mapContains(attributes_string, 'woodpecker.step.type') GROUP BY `cicd.pipeline.task.name`"
+            },
+            "type": "clickhouse_sql"
+          }
+        ],
+        "queryType": "clickhouse_sql",
+        "unit": "ns"
+      },
+      "selectedQueryName": "A",
+      "thresholds": {
+        "kind": "basic",
+        "spec": [
+          {
+            "channels": [],
+            "matchType": "1",
+            "name": "warning",
+            "op": "1",
+            "target": 300,
+            "targetUnit": "s"
+          }
+        ]
+      }
+    },
+    "disabled": false,
+    "evaluation": {
+      "kind": "rolling",
+      "spec": {
+        "evalWindow": "168h0m0s",
+        "frequency": "1h0m0s"
+      }
+    },
+    "labels": {
+      "kind": "step",
+      "source": "suchaq"
+    },
+    "notificationSettings": {
+      "groupBy": [],
+      "renotify": {
+        "alertStates": [],
+        "enabled": false,
+        "interval": "24h0m0s"
+      },
+      "usePolicy": true
+    },
+    "ruleType": "threshold_rule",
+    "schemaVersion": "v2alpha1",
+    "version": "v5"
+  },
+  {
+    "alert": "suchaq: slow log spans",
+    "alertType": "TRACES_BASED_ALERT",
+    "annotations": {
+      "description": "Its p75 over the last 7 days is {{$value}}, above its limit of {{$threshold}}.",
+      "summary": "CI log span {{$name}} is slow"
+    },
+    "condition": {
+      "compositeQuery": {
+        "panelType": "graph",
+        "queries": [
+          {
+            "spec": {
+              "disabled": false,
+              "legend": "{{name}}",
+              "name": "A",
+              "query": "SELECT toDateTime(intDiv({{.end_timestamp_ms}}, 1000)) AS ts, toString(name) AS `name`, quantile(0.75)(duration_nano) AS value FROM signoz_traces.distributed_signoz_index_v3 WHERE timestamp >= fromUnixTimestamp64Milli(toInt64({{.start_timestamp_ms}})) AND timestamp < fromUnixTimestamp64Milli(toInt64({{.end_timestamp_ms}})) AND ts_bucket_start >= intDiv({{.start_timestamp_ms}}, 1000) - 1800 AND ts_bucket_start <= intDiv({{.end_timestamp_ms}}, 1000) AND resources_string['service.name'] = 'woodpecker' AND mapContains(attributes_string, 'woodpecker.workflow.name') AND NOT mapContains(attributes_string, 'woodpecker.step.type') GROUP BY `name`"
+            },
+            "type": "clickhouse_sql"
+          }
+        ],
+        "queryType": "clickhouse_sql",
+        "unit": "ns"
+      },
+      "selectedQueryName": "A",
+      "thresholds": {
+        "kind": "basic",
+        "spec": [
+          {
+            "channels": [],
+            "matchType": "1",
+            "name": "warning",
+            "op": "1",
+            "target": 300,
+            "targetUnit": "s"
+          }
+        ]
+      }
+    },
+    "disabled": false,
+    "evaluation": {
+      "kind": "rolling",
+      "spec": {
+        "evalWindow": "168h0m0s",
+        "frequency": "1h0m0s"
+      }
+    },
+    "labels": {
+      "kind": "log_span",
+      "source": "suchaq"
+    },
+    "notificationSettings": {
+      "groupBy": [],
+      "renotify": {
+        "alertStates": [],
+        "enabled": false,
+        "interval": "24h0m0s"
+      },
+      "usePolicy": true
+    },
+    "ruleType": "threshold_rule",
+    "schemaVersion": "v2alpha1",
+    "version": "v5"
+  }
+]
