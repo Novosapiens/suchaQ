@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.svg" width="96" alt=""></p>
+<p align="center"><img src="icon.svg" width="96" alt="suchaQ logo"></p>
 
 # suchaq: OpenTelemetry for Woodpecker
 
